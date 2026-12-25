@@ -60,9 +60,8 @@ const deleteUser = () => {
 
     <div class="w-[50%] mt-5 pl-15 pr-15">
         <form @submit.prevent="submit">
-
             <div>
-                <Label for="name">Name: </Label>
+                <Label for="name">Name:</Label>
                 <Input
                     v-model="form.name"
                     name="name"
@@ -74,7 +73,7 @@ const deleteUser = () => {
             </div>
 
             <div class="my-4">
-                <Label for="name">Email: </Label>
+                <Label for="name">Email:</Label>
                 <Input
                     v-model="data.email"
                     name="name"
@@ -86,39 +85,38 @@ const deleteUser = () => {
             </div>
 
             <div class="mb-5 flex gap-2">
-                <Switch
-                    v-model="form.status"
-                    id="status"
-                    name="status"
-                />
+                <Switch v-model="form.status" id="status" name="status" />
                 <Label for="status">Active</Label>
             </div>
 
             <div class="flex gap-2 mb-4">
-                <div
-                    v-for="(role, index) in allRoles"
-                    :key="role.id"
-                >
+                <div v-for="(role, index) in allRoles" :key="role.id">
                     <div class="flex gap-1">
                         <Checkbox
                             :id="`role-${role.id}`"
                             :model-value="form.role.includes(role.id)"
-                            @update:model-value="checked => {
-                                form.role = checked
-                                 ? [...form.role, role.id]
-                                 : form.role.filter(id => id !== role.id)
-                            }"
+                            @update:model-value="
+                                (checked) => {
+                                    form.role = checked
+                                        ? [...form.role, role.id]
+                                        : form.role.filter(
+                                              (id) => id !== role.id,
+                                          );
+                                }
+                            "
                         />
-                        <Label :for="`role-${role.id}`" class="mr-2">{{ role.name }}</Label>
+                        <Label :for="`role-${role.id}`" class="mr-2">
+                            {{ role.name }}
+                        </Label>
                     </div>
                 </div>
             </div>
 
-            <Button :disabled="form.processing" class="cursor-pointer">Update</Button>
+            <Button :disabled="form.processing" class="cursor-pointer">
+                Update
+            </Button>
             <Button class="mr-3 ml-3" variant="outline" as-child>
-                <Link :href="users.index.url()">
-                    Back to the List
-                </Link>
+                <Link :href="users.index.url()">Back to the List</Link>
             </Button>
             <Button
                 @click="open = true"
@@ -130,6 +128,5 @@ const deleteUser = () => {
         </form>
 
         <DeleteAlert v-model:open="open" @delete="deleteUser" table="user" />
-
     </div>
 </template>

@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Concerns\SearchesByName;
+use App\Concerns\Search\SearchesByName;
 
 class Role extends \Spatie\Permission\Models\Role
 {

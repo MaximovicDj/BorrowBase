@@ -13,26 +13,29 @@ import Header from "@/components/welcome/Header.vue";
         <link rel="preconnect" href="https://rsms.me/" />
         <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
     </Head>
-    <div class="bg-white flex min-h-screen flex-col text-[#1b1b18] lg:justify-center">
 
-        <Header />
+    <div
+        class="bg-white flex min-h-screen flex-col text-[#1b1b18] lg:justify-center">
+        <Header/>
 
-        <div class="opacity-100 transition-opacity duration-750 lg:grow starting:opacity-0">
+        <div
+            class="opacity-100 transition-opacity duration-750 lg:grow starting:opacity-0">
             <main>
+                <Hero/>
 
-                <Hero />
-
-                <section id="equipment" class="bg-white mx-auto max-w-7xl scroll-mt-6 px-6 py-10">
-                    <EquipmentCatalog />
-                    <EquipmentCard />
+                <section
+                    id="equipment"
+                    class="bg-white mx-auto max-w-7xl scroll-mt-6 px-6 py-10">
+                    <EquipmentCatalog/>
+                    <EquipmentCard/>
                 </section>
 
-                <HowItWorks />
+                <HowItWorks/>
             </main>
 
-            <Footer />
-
+            <Footer/>
         </div>
+
         <div class="hidden h-14.5 lg:block"></div>
     </div>
 </template>

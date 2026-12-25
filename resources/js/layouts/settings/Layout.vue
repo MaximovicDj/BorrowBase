@@ -39,8 +39,7 @@ const { isCurrentOrParentUrl } = useCurrentUrl();
             <aside class="w-full max-w-xl lg:w-48">
                 <nav
                     class="flex flex-col space-y-1 space-x-0"
-                    aria-label="Settings"
-                >
+                    aria-label="Settings">
                     <Button
                         v-for="item in sidebarNavItems"
                         :key="toUrl(item.href)"
@@ -49,8 +48,7 @@ const { isCurrentOrParentUrl } = useCurrentUrl();
                             'w-full justify-start',
                             { 'bg-muted': isCurrentOrParentUrl(item.href) },
                         ]"
-                        as-child
-                    >
+                        as-child>
                         <Link :href="item.href">
                             <component :is="item.icon" class="h-4 w-4" />
                             {{ item.title }}
@@ -63,7 +61,7 @@ const { isCurrentOrParentUrl } = useCurrentUrl();
 
             <div class="flex-1 md:max-w-2xl">
                 <section class="max-w-xl space-y-12">
-                    <slot />
+                    <slot/>
                 </section>
             </div>
         </div>

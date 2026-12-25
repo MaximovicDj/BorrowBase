@@ -81,18 +81,14 @@ const { toggleStatus } = useModelActions(users)
     <Head title="Users" />
 
     <div class="flex items-center justify-end mt-5 pl-15 pr-15 gap-3">
+        <RefreshCw @click="clearAllSearch" class="cursor-pointer" />
 
-        <RefreshCw
-            @click="clearAllSearch"
-            class="cursor-pointer"
-        />
         <StatusFilter v-model:status-search="statusSearch" />
-        <RoleFilter v-model:role-search="roleSearch" :roles="allRoles"/>
+
+        <RoleFilter v-model:role-search="roleSearch" :roles="allRoles" />
 
         <div class="relative w-full max-w-sm">
-            <InputNameFilter
-                v-model:name-search="nameSearch"
-            />
+            <InputNameFilter v-model:name-search="nameSearch" />
 
             <ClearNameSearch
                 @clear="clearNameSearch"
@@ -101,7 +97,8 @@ const { toggleStatus } = useModelActions(users)
         </div>
     </div>
 
-    <div class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-15 pt-10">
+    <div
+        class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-15 pt-10">
         <Table class="border rounded-lg">
             <TableHeader>
                 <TableRow>
@@ -114,11 +111,11 @@ const { toggleStatus } = useModelActions(users)
                 </TableRow>
             </TableHeader>
             <TableBody>
-                <TableRow v-for="(user) in allUsers" :key="user.id">
+                <TableRow v-for="user in allUsers" :key="user.id">
                     <TableCell>{{ user.name }}</TableCell>
                     <TableCell>{{ user.email }}</TableCell>
                     <TableCell>
-                        {{ user.roles.map(role => role.name).join(', ') }}
+                        {{ user.roles.map((role) => role.name).join(', ') }}
                     </TableCell>
                     <TableCell>{{ user.joined }}</TableCell>
                     <TableCell>
@@ -128,7 +125,10 @@ const { toggleStatus } = useModelActions(users)
                         <TableCell>
                             <div class="flex items-center gap-2">
                                 <Link :href="users.edit.url(user)">
-                                    <Pencil class="shrink-0 text-blue-500 hover:text-blue-800" :size="20" />
+                                    <Pencil
+                                        class="shrink-0 text-blue-500 hover:text-blue-800"
+                                        :size="20"
+                                    />
                                 </Link>
 
                                 <ToggleIcons
@@ -149,16 +149,12 @@ const { toggleStatus } = useModelActions(users)
         </Table>
 
         <div class="mt-10 flex flex-col items-center gap-3">
-            <Pagination
-                :meta="meta"
-                @change-page="changePage"
-            />
+            <Pagination :meta="meta" @change-page="changePage" />
 
             <PerPageSelect
                 v-model:perPageNum="perPageNum"
                 @changePerPage="changePerPage"
             />
         </div>
-
     </div>
 </template>

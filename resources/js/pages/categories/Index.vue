@@ -95,16 +95,15 @@ const { toggleStatus } = useModelActions(categories);
                 <TableBody>
                     <TableRow
                         v-for="category in props.categories.data"
-                        :key="category.id"
-                    >
+                        :key="category.id">
                         <TableCell
-                            class="max-w-[300px] font-medium break-words whitespace-normal"
-                            >{{ category.name }}</TableCell
-                        >
+                            class="max-w-[300px] font-medium break-words whitespace-normal">
+                            {{ category.name }}
+                        </TableCell>
                         <TableCell
-                            class="max-w-[300px] break-words whitespace-normal"
-                            >{{ category.description }}</TableCell
-                        >
+                            class="max-w-[300px] break-words whitespace-normal">
+                            {{ category.description }}
+                        </TableCell>
                         <TableCell>{{ category.created }}</TableCell>
                         <TableCell>
                             <StatusIcons :status="category.status" />
@@ -127,7 +126,12 @@ const { toggleStatus } = useModelActions(categories);
                                         :size="20"
                                     />
                                 </Link>
-                                <InventoryDeleteButton icon-only resource="categories" :name="category.name" :url="categories.destroy.url(category)" />
+                                <InventoryDeleteButton
+                                    icon-only
+                                    resource="categories"
+                                    :name="category.name"
+                                    :url="categories.destroy.url(category)"
+                                />
                             </div>
                         </TableCell>
                     </TableRow>

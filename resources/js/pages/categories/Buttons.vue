@@ -13,17 +13,18 @@ defineProps({
 <template>
     <Button
         @click="form.save_another = false"
-        :disabled="form.processing" class="mt-4 mr-3">
+        :disabled="form.processing"
+        class="mt-4 mr-3">
         Save
     </Button>
     <Button
         :disabled="form.processing"
         @click="form.save_another = true"
-        variant="secondary" class="mr-3">
+        variant="secondary"
+        class="mr-3">
         Create Another One
     </Button>
-    <Button
-        as-child variant="outline">
-        <Link :href="categories.index.url()">Back to the list </Link>
+    <Button as-child variant="outline">
+        <Link :href="categories.index.url()">Back to the list</Link>
     </Button>
 </template>

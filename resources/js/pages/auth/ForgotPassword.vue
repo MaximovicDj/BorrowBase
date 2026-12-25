@@ -26,8 +26,7 @@ defineProps<{
 
     <div
         v-if="status"
-        class="mb-4 text-center text-sm font-medium text-green-600"
-    >
+        class="mb-4 text-center text-sm font-medium text-green-600">
         {{ status }}
     </div>
 
@@ -50,8 +49,7 @@ defineProps<{
                 <Button
                     class="w-full"
                     :disabled="processing"
-                    data-test="email-password-reset-link-button"
-                >
+                    data-test="email-password-reset-link-button">
                     <Spinner v-if="processing" />
                     Email password reset link
                 </Button>

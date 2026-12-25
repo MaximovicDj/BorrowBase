@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use App\Concerns\SearchesByName;
-use App\Concerns\SearchesByStatus;
+use App\Concerns\Search\SearchesByName;
+use App\Concerns\Search\SearchesByStatus;
 use Database\Factories\CategoryFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

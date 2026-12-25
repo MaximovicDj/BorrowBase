@@ -55,8 +55,7 @@ function deleteItem() {
             class="cursor-pointer text-red-500 hover:text-red-800"
             :aria-label="'Delete ' + name"
             :disabled="deleting"
-            @click="open = true"
-        >
+            @click="open = true">
             <Trash2 :size="20" />
         </button>
         <Button
@@ -64,10 +63,10 @@ function deleteItem() {
             type="button"
             variant="destructive"
             :disabled="deleting"
-            @click="open = true"
-        >
+            @click="open = true">
             Delete {{ label }}
         </Button>
+
         <DeleteAlert
             v-model:open="open"
             :table="label.toLowerCase() + ' “' + name + '”'"

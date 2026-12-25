@@ -38,20 +38,31 @@ const permissionGroups = usePermissionGroups(computed(() =>
                     <p class="text-sm text-muted-foreground">Name</p>
                     <p class="mt-1 font-medium">{{ user.name }}</p>
                 </div>
+
                 <div>
                     <p class="text-sm text-muted-foreground">Email</p>
                     <p class="mt-1 font-medium">{{ user.email }}</p>
                 </div>
+
                 <div>
                     <p class="text-sm text-muted-foreground">Role</p>
-                    <p class="mt-1 font-medium">{{ user.roles.map(role => role.name).join(', ') || 'No role assigned' }}</p>
+                    <p class="mt-1 font-medium">
+                        {{
+                            user.roles.map((role) => role.name).join(', ') ||
+                            'No role assigned'
+                        }}
+                    </p>
                 </div>
+
                 <div>
                     <p class="text-sm text-muted-foreground">Status</p>
-                    <Badge :variant="user.status ? 'default' : 'secondary'" class="mt-1">
+                    <Badge
+                        :variant="user.status ? 'default' : 'secondary'"
+                        class="mt-1">
                         {{ user.status ? 'Active' : 'Inactive' }}
                     </Badge>
                 </div>
+
                 <div>
                     <p class="text-sm text-muted-foreground">Joined</p>
                     <p class="mt-1 font-medium">{{ user.joined }}</p>
@@ -60,21 +71,27 @@ const permissionGroups = usePermissionGroups(computed(() =>
 
             <div class="border-t pt-4">
                 <p class="mb-3 text-sm text-muted-foreground">Permissions</p>
-                <div v-if="Object.keys(permissionGroups).length" class="grid gap-4 sm:grid-cols-2">
+                <div
+                    v-if="Object.keys(permissionGroups).length"
+                    class="grid gap-4 sm:grid-cols-2">
                     <section
                         v-for="(permissions, group) in permissionGroups"
                         :key="group"
-                        class="space-y-3 rounded-md border p-4"
-                    >
+                        class="space-y-3 rounded-md border p-4">
                         <h3 class="text-sm font-semibold">{{ group }}</h3>
                         <div class="flex flex-wrap gap-2">
-                            <Badge v-for="permission in permissions" :key="permission.id" variant="secondary">
+                            <Badge
+                                v-for="permission in permissions"
+                                :key="permission.id"
+                                variant="secondary">
                                 {{ permission.name }}
                             </Badge>
                         </div>
                     </section>
                 </div>
-                <p v-else class="text-sm text-muted-foreground">No permissions assigned</p>
+                <p v-else class="text-sm text-muted-foreground">
+                    No permissions assigned
+                </p>
             </div>
         </div>
 
@@ -88,7 +105,5 @@ const permissionGroups = usePermissionGroups(computed(() =>
             </Button>
         </div>
     </div>
-
-
 </template>
 

@@ -7,8 +7,7 @@ defineProps<{
 
 <template>
     <main
-        class="flex flex-1 flex-col items-center justify-center gap-6 bg-white p-6 text-black md:p-10"
-    >
+        class="flex flex-1 flex-col items-center justify-center gap-6 bg-white p-6 text-black md:p-10">
         <div class="w-full max-w-sm">
             <div class="flex flex-col gap-8">
                 <div class="flex flex-col items-center gap-4">
@@ -19,7 +18,7 @@ defineProps<{
                         </p>
                     </div>
                 </div>
-                <slot />
+                <slot/>
             </div>
         </div>
     </main>
