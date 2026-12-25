@@ -18,7 +18,7 @@ defineProps<{
                         </p>
                     </div>
                 </div>
-                <slot/>
+                <slot />
             </div>
         </div>
     </main>

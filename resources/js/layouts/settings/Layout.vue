@@ -32,8 +32,7 @@ const { isCurrentOrParentUrl } = useCurrentUrl();
     <div class="px-4 py-6">
         <Heading
             title="Settings"
-            description="Manage your profile and account settings"
-        />
+            description="Manage your profile and account settings" />
 
         <div class="flex flex-col lg:flex-row lg:space-x-12">
             <aside class="w-full max-w-xl lg:w-48">
@@ -61,7 +60,7 @@ const { isCurrentOrParentUrl } = useCurrentUrl();
 
             <div class="flex-1 md:max-w-2xl">
                 <section class="max-w-xl space-y-12">
-                    <slot/>
+                    <slot />
                 </section>
             </div>
         </div>

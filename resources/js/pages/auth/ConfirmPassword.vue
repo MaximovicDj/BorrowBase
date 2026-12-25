@@ -32,8 +32,7 @@ defineOptions({
                     class="mt-1 block w-full"
                     required
                     autocomplete="current-password"
-                    autofocus
-                />
+                    autofocus />
 
                 <InputError :message="errors.password" />
             </div>

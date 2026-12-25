@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 
 trait SearchesByName
 {
+    /** @param Builder<static> $query */
     #[Scope]
     protected function searchByName(Builder $query, ?string $name): void
     {

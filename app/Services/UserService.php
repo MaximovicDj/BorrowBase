@@ -45,7 +45,7 @@ class UserService
         $deactivating = $user->isDirty('status') && ! $user->status;
 
         if ($deactivating) {
-            $user->setRememberToken(null);
+            $user->remember_token = null;
         }
 
         $user->save();

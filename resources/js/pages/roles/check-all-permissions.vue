@@ -1,17 +1,15 @@
 <script setup lang="ts">
+import { Checkbox } from '@/components/ui/checkbox';
+import { Label } from '@/components/ui/label';
 
-import {Checkbox} from "@/components/ui/checkbox";
-import {Label} from "@/components/ui/label";
-
-defineProps({
-    props: Object,
-    form: Object
-})
-
+defineProps<{
+    props: { permissions: { id: number }[] };
+    form: { permissions: number[] };
+}>();
 </script>
 
 <template>
-    <div class="flex gap-3 mt-5">
+    <div class="mt-5 flex gap-3">
         <Checkbox
             id="check-all"
             :model-value="
@@ -26,8 +24,7 @@ defineProps({
                         ? props.permissions.map((permission) => permission.id)
                         : [];
                 }
-            "
-        />
+            " />
         <Label for="check-all">Check All</Label>
     </div>
 </template>

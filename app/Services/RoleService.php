@@ -11,7 +11,7 @@ class RoleService
     /**
      * @param  array{name: string}  $attributes
      */
-    public function create(array $attributes): Role
+    public function create(array $attributes): \Spatie\Permission\Contracts\Role
     {
         return Role::create($attributes);
     }

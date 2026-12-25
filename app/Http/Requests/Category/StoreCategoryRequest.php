@@ -6,6 +6,7 @@ use App\Models\Category;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
+/** @method array{name: string, description?: string|null, status?: bool|int|string|null} validated() */
 class StoreCategoryRequest extends FormRequest
 {
     /**

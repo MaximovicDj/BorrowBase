@@ -1,15 +1,16 @@
 <script setup lang="ts">
-import {Head, useForm, Link, usePage, router} from '@inertiajs/vue3';
-import users from "@/routes/users";
-import {Label} from "@/components/ui/label";
-import {Input} from "@/components/ui/input";
-import { Switch } from '@/components/ui/switch'
+import type { UserDetails } from '@/types/auth';
+import { Head, useForm, Link, router } from '@inertiajs/vue3';
+import users from '@/routes/users';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { Switch } from '@/components/ui/switch';
 import { Button } from '@/components/ui/button';
-import InputError from "@/components/InputError.vue";
-import {computed, ref} from "vue";
-import {toast} from "vue-sonner";
-import DeleteAlert from "@/components/DeleteAlert.vue";
-import {Checkbox} from "@/components/ui/checkbox";
+import InputError from '@/components/InputError.vue';
+import { computed, ref } from 'vue';
+import { toast } from 'vue-sonner';
+import DeleteAlert from '@/components/DeleteAlert.vue';
+import { Checkbox } from '@/components/ui/checkbox';
 
 defineOptions({
     layout: {
@@ -22,43 +23,45 @@ defineOptions({
     },
 });
 
-const userData = defineProps({
-    user: Object,
-    roles: Object
-})
-const data = computed(() => userData.user.data)
+const userData = defineProps<{
+    user: { data: UserDetails };
+    roles: { data: Pick<UserDetails, 'id' | 'name'>[] };
+}>();
+const data = computed(() => userData.user.data);
 const allRoles = computed(() => userData.roles.data);
-const open = ref(false)
-
+const open = ref(false);
 
 const form = useForm({
     name: data.value.name,
     status: Boolean(data.value.status),
-    role: data.value.roles.map(role => role.id)
-})
+    role: data.value.roles.map((role) => role.id),
+});
 
 const submit = () => {
     form.patch(users.update.url(data.value.id), {
-        onSuccess: () => {
-            toast.success(usePage().props.flash?.success)
-        }
-    })
-}
+        onSuccess: (page) => {
+            if (page.props.flash?.success) {
+                toast.success(page.props.flash.success);
+            }
+        },
+    });
+};
 
 const deleteUser = () => {
     router.delete(users.destroy.url(data.value.id), {
-        onSuccess: () => {
-            toast.success(usePage().props.flash?.success)
-        }
-    })
-}
-
+        onSuccess: (page) => {
+            if (page.props.flash?.success) {
+                toast.success(page.props.flash.success);
+            }
+        },
+    });
+};
 </script>
 
 <template>
     <Head title="Edit User" />
 
-    <div class="w-[50%] mt-5 pl-15 pr-15">
+    <div class="mt-5 w-[50%] pr-15 pl-15">
         <form @submit.prevent="submit">
             <div>
                 <Label for="name">Name:</Label>
@@ -67,8 +70,7 @@ const deleteUser = () => {
                     name="name"
                     id="name"
                     class="mt-2 block w-full"
-                    placeholder="John Doe..."
-                />
+                    placeholder="John Doe..." />
                 <InputError class="mt-2" :message="form.errors.name" />
             </div>
 
@@ -80,8 +82,7 @@ const deleteUser = () => {
                     id="name"
                     class="mt-2 block w-full"
                     placeholder="John Doe..."
-                    disabled
-                />
+                    disabled />
             </div>
 
             <div class="mb-5 flex gap-2">
@@ -89,7 +90,7 @@ const deleteUser = () => {
                 <Label for="status">Active</Label>
             </div>
 
-            <div class="flex gap-2 mb-4">
+            <div class="mb-4 flex gap-2">
                 <div v-for="(role, index) in allRoles" :key="role.id">
                     <div class="flex gap-1">
                         <Checkbox
@@ -100,11 +101,10 @@ const deleteUser = () => {
                                     form.role = checked
                                         ? [...form.role, role.id]
                                         : form.role.filter(
-                                              (id) => id !== role.id,
+                                              (id: number) => id !== role.id,
                                           );
                                 }
-                            "
-                        />
+                            " />
                         <Label :for="`role-${role.id}`" class="mr-2">
                             {{ role.name }}
                         </Label>

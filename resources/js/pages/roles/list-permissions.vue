@@ -1,14 +1,12 @@
 <script setup lang="ts">
-
-import {Checkbox} from "@/components/ui/checkbox";
-import {Label} from "@/components/ui/label";
+import { Checkbox } from '@/components/ui/checkbox';
+import { Label } from '@/components/ui/label';
 
 defineProps({
     permissionGroups: Object,
     permissions: Array,
-    form: Object,
-})
-
+    form: { type: Object, required: true },
+});
 </script>
 
 <template>
@@ -30,11 +28,10 @@ defineProps({
                             form.permissions = checked
                                 ? [...form.permissions, permission.id]
                                 : form.permissions.filter(
-                                      (id) => id !== permission.id,
+                                      (id: number) => id !== permission.id,
                                   );
                         }
-                    "
-                />
+                    " />
                 <Label :for="`permission-${permission.id}`">
                     {{ permission.name }}
                 </Label>
@@ -45,4 +42,3 @@ defineProps({
         </p>
     </div>
 </template>
-

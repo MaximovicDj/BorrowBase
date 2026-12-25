@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 
 trait SearchesByIdentifier
 {
+    /** @param Builder<static> $query */
     #[Scope]
     protected function searchByIdentifier(Builder $query, string $search): void
     {

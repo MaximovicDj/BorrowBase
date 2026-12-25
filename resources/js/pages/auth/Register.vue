@@ -41,8 +41,7 @@ defineOptions({
                     :tabindex="1"
                     autocomplete="name"
                     name="name"
-                    placeholder="Full name"
-                />
+                    placeholder="Full name" />
                 <InputError :message="errors.name" />
             </div>
 
@@ -55,8 +54,7 @@ defineOptions({
                     :tabindex="2"
                     autocomplete="email"
                     name="email"
-                    placeholder="email@example.com"
-                />
+                    placeholder="email@example.com" />
                 <InputError :message="errors.email" />
             </div>
 
@@ -69,8 +67,7 @@ defineOptions({
                     autocomplete="new-password"
                     name="password"
                     placeholder="Password"
-                    :passwordrules="passwordRules"
-                />
+                    :passwordrules="passwordRules" />
                 <InputError :message="errors.password" />
             </div>
 
@@ -83,8 +80,7 @@ defineOptions({
                     autocomplete="new-password"
                     name="password_confirmation"
                     placeholder="Confirm password"
-                    :passwordrules="passwordRules"
-                />
+                    :passwordrules="passwordRules" />
                 <InputError :message="errors.password_confirmation" />
             </div>
 

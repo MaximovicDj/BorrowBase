@@ -1,20 +1,18 @@
 <script setup lang="ts">
-
 import {
     Select,
     SelectContent,
     SelectGroup,
     SelectItem,
     SelectTrigger,
-    SelectValue
-} from "@/components/ui/select";
+    SelectValue,
+} from '@/components/ui/select';
 
-const roleSearch = defineModel('roleSearch')
+const roleSearch = defineModel<string>('roleSearch');
 
 defineProps({
-    roles: Object
-})
-
+    roles: Object,
+});
 </script>
 
 <template>
@@ -35,4 +33,3 @@ defineProps({
         </SelectContent>
     </Select>
 </template>
-

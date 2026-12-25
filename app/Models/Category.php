@@ -30,6 +30,7 @@ class Category extends Model
         return 'slug';
     }
 
+    /** @return HasMany<Equipment, $this> */
     public function equipments(): HasMany
     {
         return $this->hasMany(Equipment::class);

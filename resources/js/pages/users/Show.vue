@@ -1,11 +1,11 @@
 <script setup lang="ts">
-
-import users from "@/routes/users";
-import {Head, Link} from "@inertiajs/vue3";
-import {computed} from "vue";
-import {Button} from "@/components/ui/button";
-import { Badge } from '@/components/ui/badge'
-import {usePermissionGroups} from "@/composables/usePermissionGroups";
+import type { UserDetails } from '@/types/auth';
+import users from '@/routes/users';
+import { Head, Link } from '@inertiajs/vue3';
+import { computed } from 'vue';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { usePermissionGroups } from '@/composables/usePermissionGroups';
 
 defineOptions({
     layout: {
@@ -18,14 +18,11 @@ defineOptions({
     },
 });
 
-const props = defineProps({
-    user: Object
-})
-const user = computed(() => props.user.data)
-const permissionGroups = usePermissionGroups(computed(() =>
-    user.value.roles.flatMap(role => role.permissions ?? []),
-))
-
+const props = defineProps<{ user: { data: UserDetails } }>();
+const user = computed(() => props.user.data);
+const permissionGroups = usePermissionGroups(
+    computed(() => user.value.roles.flatMap((role) => role.permissions ?? [])),
+);
 </script>
 
 <template>
@@ -106,4 +103,3 @@ const permissionGroups = usePermissionGroups(computed(() =>
         </div>
     </div>
 </template>
-

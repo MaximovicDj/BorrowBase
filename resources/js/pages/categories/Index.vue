@@ -73,8 +73,7 @@ const { toggleStatus } = useModelActions(categories);
 
                 <ClearNameSearch
                     @clear="clearNameSearch"
-                    :nameSearch="nameSearch"
-                />
+                    :nameSearch="nameSearch" />
             </div>
             <Button as-child>
                 <Link :href="categories.create.url()">Create Category</Link>
@@ -113,25 +112,21 @@ const { toggleStatus } = useModelActions(categories);
                                 <Link :href="categories.edit.url(category)">
                                     <Pencil
                                         class="shrink-0 text-blue-500 hover:text-blue-800"
-                                        :size="20"
-                                    />
+                                        :size="20" />
                                 </Link>
                                 <ToggleIcons
                                     @toggle-status="toggleStatus(category)"
-                                    :status="category.status"
-                                />
+                                    :status="category.status" />
                                 <Link :href="categories.show.url(category)">
                                     <Eye
                                         class="shrink-0 cursor-pointer text-slate-600 hover:text-slate-800"
-                                        :size="20"
-                                    />
+                                        :size="20" />
                                 </Link>
                                 <InventoryDeleteButton
                                     icon-only
                                     resource="categories"
                                     :name="category.name"
-                                    :url="categories.destroy.url(category)"
-                                />
+                                    :url="categories.destroy.url(category)" />
                             </div>
                         </TableCell>
                     </TableRow>
@@ -141,13 +136,11 @@ const { toggleStatus } = useModelActions(categories);
             <div class="mt-10 flex flex-col items-center gap-3">
                 <Pagination
                     :meta="props.categories.meta"
-                    @change-page="changePage"
-                />
+                    @change-page="changePage" />
 
                 <PerPageSelect
                     v-model:perPageNum="perPageNum"
-                    @changePerPage="changePerPage"
-                />
+                    @changePerPage="changePerPage" />
             </div>
         </div>
     </div>

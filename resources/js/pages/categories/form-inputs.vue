@@ -1,15 +1,13 @@
 <script setup lang="ts">
-
-import {Label} from "@/components/ui/label";
-import {Input} from "@/components/ui/input";
-import InputError from "@/components/InputError.vue";
-import {Switch} from "@/components/ui/switch";
-import { Textarea } from '@/components/ui/textarea'
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import InputError from '@/components/InputError.vue';
+import { Switch } from '@/components/ui/switch';
+import { Textarea } from '@/components/ui/textarea';
 
 defineProps({
-    form: Object
-})
-
+    form: { type: Object, required: true },
+});
 </script>
 
 <template>
@@ -18,8 +16,7 @@ defineProps({
         <Input
             v-model="form.name"
             class="mt-2 block w-full"
-            placeholder="Skiing equipment..."
-        />
+            placeholder="Skiing equipment..." />
         <InputError class="mt-2" :message="form.errors.name" />
     </div>
 
@@ -29,8 +26,7 @@ defineProps({
             id="description"
             v-model="form.description"
             class="mt-2 block w-full"
-            placeholder="Basic ski gear, winter gear, boots and all sorts of shit..."
-        />
+            placeholder="Basic ski gear, winter gear, boots and all sorts of shit..." />
         <InputError class="mt-2" :message="form.errors.description" />
     </div>
 

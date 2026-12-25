@@ -50,8 +50,7 @@ defineProps<{
                     v-focus
                     :tabindex="1"
                     autocomplete="email"
-                    placeholder="email@example.com"
-                />
+                    placeholder="email@example.com" />
                 <InputError :message="errors.email" />
             </div>
 
@@ -72,8 +71,7 @@ defineProps<{
                     required
                     :tabindex="2"
                     autocomplete="current-password"
-                    placeholder="Password"
-                />
+                    placeholder="Password" />
                 <InputError :message="errors.password" />
             </div>
 

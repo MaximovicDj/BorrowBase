@@ -1,23 +1,22 @@
 <script setup lang="ts">
-
 import {
     Pagination,
-    PaginationContent, PaginationEllipsis,
+    PaginationContent,
+    PaginationEllipsis,
     PaginationItem,
     PaginationNext,
-    PaginationPrevious
-} from "@/components/ui/pagination";
+    PaginationPrevious,
+} from '@/components/ui/pagination';
 
 import type { PaginationMeta } from '@/types';
 
 defineProps<{ meta: PaginationMeta }>();
 
-const emit = defineEmits(['changePage'])
+const emit = defineEmits(['changePage']);
 
 const handlePageChange = (page: number) => {
     emit('changePage', page);
-}
-
+};
 </script>
 
 <template>
@@ -30,7 +29,7 @@ const handlePageChange = (page: number) => {
         showEdges
         :sibling-count="1">
         <PaginationContent v-slot="{ items }">
-            <PaginationPrevious/>
+            <PaginationPrevious />
             <template v-for="(item, index) in items" :key="index">
                 <PaginationItem
                     v-if="item.type === 'page'"
@@ -40,7 +39,7 @@ const handlePageChange = (page: number) => {
                 </PaginationItem>
             </template>
             <PaginationEllipsis :index="4" />
-            <PaginationNext/>
+            <PaginationNext />
         </PaginationContent>
     </Pagination>
 </template>

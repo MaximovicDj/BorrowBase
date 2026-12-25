@@ -1,7 +1,6 @@
 <script setup lang="ts">
-
-import {dashboard, login, register} from "@/routes";
-import {Link} from "@inertiajs/vue3";
+import { dashboard, login, register } from '@/routes';
+import { Link } from '@inertiajs/vue3';
 </script>
 
 <template>
@@ -41,19 +40,19 @@ import {Link} from "@inertiajs/vue3";
                 <Link
                     v-if="$page.props.auth.user"
                     :href="dashboard()"
-                    class="inline-block rounded-sm bg-slate-900 px-5 py-2 text-sm font-medium leading-normal text-white transition hover:bg-slate-700">
+                    class="inline-block rounded-sm bg-slate-900 px-5 py-2 text-sm leading-normal font-medium text-white transition hover:bg-slate-700">
                     Dashboard
                 </Link>
 
                 <template v-else>
                     <Link
                         :href="login()"
-                        class="inline-block rounded-sm border border-slate-300 px-5 py-2 text-sm font-medium leading-normal text-slate-900 transition hover:border-slate-900 hover:bg-slate-50">
+                        class="inline-block rounded-sm border border-slate-300 px-5 py-2 text-sm leading-normal font-medium text-slate-900 transition hover:border-slate-900 hover:bg-slate-50">
                         Log in
                     </Link>
                     <Link
                         :href="register()"
-                        class="inline-block rounded-sm bg-emerald-600 px-5 py-2 text-sm font-medium leading-normal text-white transition hover:bg-emerald-700">
+                        class="inline-block rounded-sm bg-emerald-600 px-5 py-2 text-sm leading-normal font-medium text-white transition hover:bg-emerald-700">
                         Register
                     </Link>
                 </template>

@@ -78,8 +78,7 @@ function submit(another = false) {
                     id="asset_tag"
                     v-model="form.asset_tag"
                     placeholder="EQ-001-01"
-                    maxlength="255"
-                />
+                    maxlength="255" />
                 <InputError :message="form.errors.asset_tag" />
             </div>
 
@@ -89,8 +88,7 @@ function submit(another = false) {
                     id="serial_number"
                     v-model="form.serial_number"
                     placeholder="SN-001-01"
-                    maxlength="255"
-                />
+                    maxlength="255" />
                 <InputError :message="form.errors.serial_number" />
             </div>
         </div>
@@ -99,7 +97,7 @@ function submit(another = false) {
             <Label for="status">Status</Label>
             <Select v-model="form.status">
                 <SelectTrigger id="status" class="w-full capitalize">
-                    <SelectValue/>
+                    <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
                     <SelectItem
@@ -122,8 +120,7 @@ function submit(another = false) {
                 rows="5"
                 spellcheck="false"
                 class="font-mono"
-                placeholder='{ "color": "Black", "ram": "16 GB" }'
-            />
+                placeholder='{ "color": "Black", "ram": "16 GB" }' />
             <InputError :message="form.errors.attributes" />
         </div>
 
@@ -132,8 +129,7 @@ function submit(another = false) {
             <Textarea
                 id="condition_notes"
                 v-model="form.condition_notes"
-                rows="3"
-            />
+                rows="3" />
             <InputError :message="form.errors.condition_notes" />
         </div>
 
@@ -166,7 +162,6 @@ function submit(another = false) {
             v-if="unit"
             v-model:open="open"
             :table="'equipment unit ' + unit.asset_tag"
-            @delete="deleteUnit"
-        />
+            @delete="deleteUnit" />
     </form>
 </template>

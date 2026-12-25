@@ -60,7 +60,10 @@ const {
 const { can, permissions } = usePermissions();
 const { open, pendingDelete, confirmDelete, deleteUnit } =
     useEquipmentUnitActions();
-const hasActions = () => can(permissions.EquipmentUnitView) || can(permissions.EquipmentUnitUpdate) || can(permissions.EquipmentUnitDelete);
+const hasActions = () =>
+    can(permissions.EquipmentUnitView) ||
+    can(permissions.EquipmentUnitUpdate) ||
+    can(permissions.EquipmentUnitDelete);
 </script>
 
 <template>
@@ -73,25 +76,22 @@ const hasActions = () => can(permissions.EquipmentUnitView) || can(permissions.E
                 size="icon"
                 aria-label="Reset filters"
                 @click="clearAllSearch">
-                <RefreshCw/>
+                <RefreshCw />
             </Button>
 
             <StatusFilter
                 v-model:status-search="statusSearch"
-                :statuses="statuses"
-            />
+                :statuses="statuses" />
 
             <div class="relative w-full max-w-sm">
                 <InputNameFilter
                     v-model:name-search="nameSearch"
                     placeholder="Search by asset tag or serial number..."
-                    aria-label="Search by asset tag or serial number"
-                />
+                    aria-label="Search by asset tag or serial number" />
 
                 <ClearNameSearch
                     :name-search="nameSearch"
-                    @clear="clearNameSearch"
-                />
+                    @clear="clearNameSearch" />
             </div>
             <Button v-if="can(permissions.EquipmentUnitCreate)" as-child>
                 <Link :href="equipmentUnitRoutes.create()">
@@ -144,8 +144,7 @@ const hasActions = () => can(permissions.EquipmentUnitView) || can(permissions.E
                                 :aria-label="'Edit ' + unit.asset_tag">
                                 <Pencil
                                     class="text-blue-500 hover:text-blue-800"
-                                    :size="20"
-                                />
+                                    :size="20" />
                             </Link>
                             <Link
                                 v-if="can(permissions.EquipmentUnitView)"
@@ -153,8 +152,7 @@ const hasActions = () => can(permissions.EquipmentUnitView) || can(permissions.E
                                 :aria-label="'View ' + unit.asset_tag">
                                 <Eye
                                     class="text-slate-600 hover:text-slate-800"
-                                    :size="20"
-                                />
+                                    :size="20" />
                             </Link>
                             <button
                                 v-if="can(permissions.EquipmentUnitDelete)"
@@ -176,14 +174,12 @@ const hasActions = () => can(permissions.EquipmentUnitView) || can(permissions.E
 
             <PerPageSelect
                 v-model:per-page-num="perPageNum"
-                @change-per-page="changePerPage"
-            />
+                @change-per-page="changePerPage" />
         </div>
 
         <DeleteAlert
             v-model:open="open"
             :table="'equipment unit ' + pendingDelete?.asset_tag"
-            @delete="deleteUnit"
-        />
+            @delete="deleteUnit" />
     </div>
 </template>

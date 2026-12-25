@@ -18,14 +18,18 @@ export function useGlobalFilters({
 
     function visit(overrides = {}) {
         searchByName.cancel();
-        router.get(url, {
-            ...(nameSearch.value && { name: nameSearch.value }),
-            ...(statusSearch.value && { status: statusSearch.value }),
-            ...(roleSearch.value && { roleSearch: roleSearch.value }),
-            ...(category.value && { category: category.value.id }),
-            ...(perPageNum.value && { perPage: perPageNum.value }),
-            ...overrides,
-        }, { preserveState: true, preserveScroll: true, replace: true });
+        router.get(
+            url,
+            {
+                ...(nameSearch.value && { name: nameSearch.value }),
+                ...(statusSearch.value && { status: statusSearch.value }),
+                ...(roleSearch.value && { roleSearch: roleSearch.value }),
+                ...(category.value && { category: category.value.id }),
+                ...(perPageNum.value && { perPage: perPageNum.value }),
+                ...overrides,
+            },
+            { preserveState: true, preserveScroll: true, replace: true },
+        );
     }
 
     const searchByName = debounce(() => visit(), 400);
@@ -48,7 +52,9 @@ export function useGlobalFilters({
         roleSearch,
         perPageNum,
         clearAllSearch,
-        clearNameSearch: () => { nameSearch.value = ''; },
+        clearNameSearch: () => {
+            nameSearch.value = '';
+        },
         changePage: (page) => visit({ page }),
         searchByCategory: (value) => visit({ category: value?.id }),
         changePerPage: (value) => visit({ perPage: value }),

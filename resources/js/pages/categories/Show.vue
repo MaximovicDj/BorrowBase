@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import {Head, Link} from "@inertiajs/vue3";
+import { Head, Link } from '@inertiajs/vue3';
 import { Button } from '@/components/ui/button';
-import categories from "@/routes/categories";
+import categories from '@/routes/categories';
 
 import type { Category } from '@/types';
 
@@ -11,14 +11,13 @@ defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Category details'
+                title: 'Category details',
             },
         ],
     },
 });
 
 const cat = props.category.data;
-
 </script>
 
 <template>

@@ -1,13 +1,11 @@
 <script setup lang="ts">
-
-import categories from "@/routes/categories";
+import categories from '@/routes/categories';
 import { Button } from '@/components/ui/button';
-import {Link} from "@inertiajs/vue3";
+import { Link } from '@inertiajs/vue3';
 
 defineProps({
-    form: Object
-})
-
+    form: { type: Object, required: true },
+});
 </script>
 
 <template>

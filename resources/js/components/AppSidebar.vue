@@ -86,7 +86,7 @@ const administrationItems = computed<NavItem[]>(() => [
                 <SidebarMenuItem>
                     <SidebarMenuButton size="lg" as-child>
                         <Link :href="dashboard()">
-                            <AppLogo/>
+                            <AppLogo />
                         </Link>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -100,12 +100,11 @@ const administrationItems = computed<NavItem[]>(() => [
             <NavMain
                 title="Administration"
                 :items="administrationItems"
-                class="mt-auto"
-            />
+                class="mt-auto" />
         </SidebarContent>
 
         <SidebarFooter>
-            <NavUser/>
+            <NavUser />
         </SidebarFooter>
     </Sidebar>
 </template>

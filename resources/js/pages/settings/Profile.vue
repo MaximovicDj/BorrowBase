@@ -36,10 +36,10 @@ const user = computed(() => page.props.auth.user);
         <Heading
             variant="small"
             title="Profile"
-            description="Update your name and email address"
-        />
+            description="Update your name and email address" />
 
         <Form
+            v-if="user"
             v-bind="ProfileController.update.form()"
             class="space-y-6"
             v-slot="{ errors, processing }">
@@ -52,8 +52,7 @@ const user = computed(() => page.props.auth.user);
                     :default-value="user.name"
                     required
                     autocomplete="name"
-                    placeholder="Full name"
-                />
+                    placeholder="Full name" />
                 <InputError class="mt-2" :message="errors.name" />
             </div>
 
@@ -67,8 +66,7 @@ const user = computed(() => page.props.auth.user);
                     :default-value="user.email"
                     required
                     autocomplete="username"
-                    placeholder="Email address"
-                />
+                    placeholder="Email address" />
                 <InputError class="mt-2" :message="errors.email" />
             </div>
 
@@ -100,5 +98,5 @@ const user = computed(() => page.props.auth.user);
         </Form>
     </div>
 
-    <DeleteUser/>
+    <DeleteUser />
 </template>

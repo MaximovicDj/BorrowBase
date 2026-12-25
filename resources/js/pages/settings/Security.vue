@@ -36,8 +36,7 @@ defineOptions({
         <Heading
             variant="small"
             title="Update password"
-            description="Ensure your account is using a long, random password to stay secure"
-        />
+            description="Ensure your account is using a long, random password to stay secure" />
 
         <Form
             v-bind="SecurityController.update.form()"
@@ -59,8 +58,7 @@ defineOptions({
                     name="current_password"
                     class="mt-1 block w-full"
                     autocomplete="current-password"
-                    placeholder="Current password"
-                />
+                    placeholder="Current password" />
                 <InputError :message="errors.current_password" />
             </div>
 
@@ -72,8 +70,7 @@ defineOptions({
                     class="mt-1 block w-full"
                     autocomplete="new-password"
                     placeholder="New password"
-                    :passwordrules="props.passwordRules"
-                />
+                    :passwordrules="props.passwordRules" />
                 <InputError :message="errors.password" />
             </div>
 
@@ -85,8 +82,7 @@ defineOptions({
                     class="mt-1 block w-full"
                     autocomplete="new-password"
                     placeholder="Confirm password"
-                    :passwordrules="props.passwordRules"
-                />
+                    :passwordrules="props.passwordRules" />
                 <InputError :message="errors.password_confirmation" />
             </div>
 

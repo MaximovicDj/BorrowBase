@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 
 trait SearchesByStatus
 {
+    /** @param Builder<static> $query */
     #[Scope]
     protected function searchByStatus(Builder $query, ?string $status): void
     {
