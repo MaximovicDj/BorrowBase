@@ -7,6 +7,7 @@ use App\Models\User;
 use Database\Factories\EquipmentFactory;
 use Database\Factories\EquipmentUnitFactory;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Illuminate\Support\Collection;
 use Inertia\Testing\AssertableInertia as Assert;
 use Spatie\Permission\Models\Permission;
 use Tests\TestCase;
@@ -130,6 +131,29 @@ class EquipmentUnitsTest extends TestCase
                 ->where('equipmentUnit.data.equipment_name', $equipment->name)
                 ->where('equipmentUnit.data.attributes.charger', false)
                 ->where('equipmentUnit.data.condition_notes', 'New'));
+    }
+
+    public function test_edit_restores_attribute_entry_order_after_create_and_update(): void
+    {
+        $this->actingAs($this->createViewer('create', 'update'));
+        $data = [
+            'equipment_id' => EquipmentFactory::new()->create()->id,
+            'asset_tag' => 'EQ-ORDER',
+            'status' => 'available',
+            'attributes' => ['ram' => '128', 'ssd' => '128', 'rom' => '512'],
+        ];
+        $this->post(route('equipment_units.store'), $data)->assertSessionHasNoErrors();
+        $unit = EquipmentUnit::sole();
+        $this->assertSame(['ram', 'ssd', 'rom'], $unit->attribute_order);
+
+        $data['attributes'] = ['ram' => '128', 'ssd' => '128', 'cpu' => 'i5'];
+        $this->patch(route('equipment_units.update', $unit), $data)->assertSessionHasNoErrors();
+        $this->assertSame(['ram', 'ssd', 'cpu'], $unit->refresh()->attribute_order);
+
+        $unit->update(['attributes' => array_reverse($data['attributes'], true)]);
+        $this->get(route('equipment_units.edit', $unit))
+            ->assertInertia(fn (Assert $page): Assert => $page
+                ->where('equipmentUnit.data.attributes', fn (Collection $attributes): bool => $attributes->keys()->all() === ['ram', 'ssd', 'cpu']));
     }
 
     public function test_edit_can_keep_identifiers_and_clear_optional_fields(): void

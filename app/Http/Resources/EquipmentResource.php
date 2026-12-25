@@ -20,6 +20,7 @@ class EquipmentResource extends JsonResource
             'id' => $this->id,
             'category' => new CategoryResource($this->whenLoaded('category')),
             'equipmentUnits' => EquipmentUnitResource::collection($this->whenLoaded('equipmentUnits')),
+            'unitsCount' => $this->whenCounted('equipmentUnits'),
             'name' => $this->name,
             'description' => $this->description,
             'image' => $this->image,

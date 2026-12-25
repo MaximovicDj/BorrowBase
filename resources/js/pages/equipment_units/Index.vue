@@ -144,7 +144,8 @@ const hasActions = () =>
                                 :aria-label="'Edit ' + unit.asset_tag">
                                 <Pencil
                                     class="text-blue-500 hover:text-blue-800"
-                                    :size="20" />
+                                    :size="20"
+                                />
                             </Link>
                             <Link
                                 v-if="can(permissions.EquipmentUnitView)"
@@ -152,7 +153,8 @@ const hasActions = () =>
                                 :aria-label="'View ' + unit.asset_tag">
                                 <Eye
                                     class="text-slate-600 hover:text-slate-800"
-                                    :size="20" />
+                                    :size="20"
+                                />
                             </Link>
                             <button
                                 v-if="can(permissions.EquipmentUnitDelete)"

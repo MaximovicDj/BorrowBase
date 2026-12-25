@@ -61,15 +61,16 @@ const submit = () => {
         <form @submit.prevent="submit">
             <form-inputs :form="form" :categories="categoryOptions" />
 
-            <Button :disabled="form.processing" class="mt-3">Save</Button>
-            <Button as-child variant="secondary" class="mr-3 ml-3">
-                <Link :href="equipments.index.url()">Back to List</Link>
-            </Button>
-            <InventoryDeleteButton
-                class="mt-3 mr-3"
-                resource="equipment"
-                :name="eqData.name"
-                :url="equipments.destroy.url(eqData)" />
+            <div class="mt-3 flex flex-wrap items-center gap-3">
+                <Button :disabled="form.processing">Save</Button>
+                <Button as-child variant="secondary">
+                    <Link :href="equipments.index.url()">Back to List</Link>
+                </Button>
+                <InventoryDeleteButton
+                    resource="equipment"
+                    :name="eqData.name"
+                    :url="equipments.destroy.url(eqData)" />
+            </div>
         </form>
     </div>
 </template>

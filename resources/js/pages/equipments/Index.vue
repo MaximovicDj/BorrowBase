@@ -38,7 +38,7 @@ defineOptions({
 });
 
 const props = defineProps<{
-    equipments: Paginated<Equipment>;
+    equipments: Paginated<Equipment & { unitsCount: number }>;
     categories: CategoryOption[];
     status: string | null;
     name: string | null;
@@ -105,6 +105,7 @@ const { toggleStatus } = useModelActions(equipments);
                     <TableHead>Name</TableHead>
                     <TableHead class="w-[400px]">Description</TableHead>
                     <TableHead>Category</TableHead>
+                    <TableHead class="text-center">Units</TableHead>
                     <TableHead>Status</TableHead>
                     <TableHead>Actions</TableHead>
                 </TableRow>
@@ -117,6 +118,9 @@ const { toggleStatus } = useModelActions(equipments);
                         {{ equipment.description }}
                     </TableCell>
                     <TableCell>{{ equipment.category?.name ?? '—' }}</TableCell>
+                    <TableCell class="text-center tabular-nums">
+                        {{ equipment.unitsCount }}
+                    </TableCell>
                     <TableCell>
                         <StatusIcons :status="equipment.status" />
                     </TableCell>
