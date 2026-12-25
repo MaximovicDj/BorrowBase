@@ -12,14 +12,16 @@ defineProps({
     <Button
         @click="form.save_another = false"
         :disabled="form.processing"
-        class="mt-4 mr-3">
+        class="mt-4 mr-3"
+    >
         Save
     </Button>
     <Button
         :disabled="form.processing"
         @click="form.save_another = true"
         variant="secondary"
-        class="mr-3">
+        class="mr-3"
+    >
         Create Another One
     </Button>
     <Button as-child variant="outline">

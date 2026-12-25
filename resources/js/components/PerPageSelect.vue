@@ -18,7 +18,8 @@ const perPageNum = defineModel<number>('perPageNum', { required: true });
 <template>
     <Select
         v-model="perPageNum"
-        @update:model-value="emit('changePerPage', $event)">
+        @update:model-value="emit('changePerPage', $event)"
+    >
         <SelectTrigger class="w-auto">
             <SelectValue placeholder="Per page" />
         </SelectTrigger>
@@ -27,7 +28,8 @@ const perPageNum = defineModel<number>('perPageNum', { required: true });
                 <SelectItem
                     v-for="row in page.props.perPageOptions"
                     :key="row"
-                    :value="row">
+                    :value="row"
+                >
                     {{ row }}
                 </SelectItem>
             </SelectGroup>

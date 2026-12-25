@@ -169,4 +169,15 @@
     body {
         @apply bg-background text-foreground;
     }
+
+    :is(
+        button,
+        [role='button'],
+        [data-slot='button'],
+        input[type='submit'],
+        input[type='button'],
+        input[type='reset']
+    ):not(:disabled, [aria-disabled='true'], [data-disabled]) {
+        cursor: pointer;
+    }
 }

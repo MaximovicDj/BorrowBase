@@ -27,14 +27,16 @@ const handlePageChange = (page: number) => {
         :page="meta.current_page"
         meta="pagination"
         showEdges
-        :sibling-count="1">
+        :sibling-count="1"
+    >
         <PaginationContent v-slot="{ items }">
             <PaginationPrevious />
             <template v-for="(item, index) in items" :key="index">
                 <PaginationItem
                     v-if="item.type === 'page'"
                     :value="item.value"
-                    :is-active="item.value === meta.current_page">
+                    :is-active="item.value === meta.current_page"
+                >
                     {{ item.value }}
                 </PaginationItem>
             </template>

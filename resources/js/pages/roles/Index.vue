@@ -49,7 +49,8 @@ const { nameSearch, clearNameSearch } = useGlobalFilters({
 
             <ClearNameSearch
                 @clear="clearNameSearch"
-                :nameSearch="nameSearch" />
+                :nameSearch="nameSearch"
+            />
         </div>
         <Button as-child>
             <Link :href="roles.create.url()">Create New Role</Link>
@@ -57,7 +58,8 @@ const { nameSearch, clearNameSearch } = useGlobalFilters({
     </div>
 
     <div
-        class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-15 pt-10">
+        class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-15 pt-10"
+    >
         <Table class="rounded-lg border">
             <TableHeader>
                 <TableRow>
@@ -72,12 +74,14 @@ const { nameSearch, clearNameSearch } = useGlobalFilters({
                     <TableCell>{{ role.name }}</TableCell>
                     <TableCell>{{ role.created }}</TableCell>
                     <TableCell
-                        class="max-w-[700px] break-words whitespace-normal">
+                        class="max-w-[700px] break-words whitespace-normal"
+                    >
                         <div class="flex flex-wrap gap-1">
                             <Badge
                                 v-for="permission in role.permissions"
                                 :key="permission.id"
-                                class="bg-green-500 text-white">
+                                class="bg-green-500 text-white"
+                            >
                                 {{ permission.name }}
                             </Badge>
                         </div>
@@ -87,12 +91,14 @@ const { nameSearch, clearNameSearch } = useGlobalFilters({
                             <Link :href="roles.edit.url(role)">
                                 <Pencil
                                     class="shrink-0 text-blue-500 hover:text-blue-800"
-                                    :size="20" />
+                                    :size="20"
+                                />
                             </Link>
                             <Link :href="roles.show.url(role)">
                                 <Eye
                                     class="shrink-0 cursor-pointer text-slate-600 hover:text-slate-800"
-                                    :size="20" />
+                                    :size="20"
+                                />
                             </Link>
                         </div>
                     </TableCell>

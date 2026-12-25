@@ -21,7 +21,8 @@ const className = computed(() => props.class);
     <main
         v-else
         class="mx-auto flex h-full w-full max-w-7xl flex-1 flex-col gap-4 rounded-xl"
-        :class="className">
+        :class="className"
+    >
         <slot />
     </main>
 </template>

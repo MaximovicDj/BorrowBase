@@ -16,7 +16,8 @@ defineProps({
             @input="form.clearErrors('name')"
             id="name"
             class="mt-2 block w-full"
-            placeholder="Sales manager..." />
+            placeholder="Sales manager..."
+        />
         <InputError class="mt-2" :message="form.errors.name" />
     </div>
 </template>

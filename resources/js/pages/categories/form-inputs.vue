@@ -16,7 +16,8 @@ defineProps({
         <Input
             v-model="form.name"
             class="mt-2 block w-full"
-            placeholder="Skiing equipment..." />
+            placeholder="Skiing equipment..."
+        />
         <InputError class="mt-2" :message="form.errors.name" />
     </div>
 
@@ -26,7 +27,8 @@ defineProps({
             id="description"
             v-model="form.description"
             class="mt-2 block w-full"
-            placeholder="Basic ski gear, winter gear, boots and all sorts of shit..." />
+            placeholder="Basic ski gear, winter gear, boots and all sorts of shit..."
+        />
         <InputError class="mt-2" :message="form.errors.description" />
     </div>
 

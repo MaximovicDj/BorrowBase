@@ -6,13 +6,30 @@ use App\Models\Category;
 use App\Models\Equipment;
 use App\Models\User;
 use Database\Factories\EquipmentFactory;
+use Database\Factories\EquipmentUnitFactory;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Inertia\Testing\AssertableInertia as Assert;
 use Spatie\Permission\Models\Permission;
 use Tests\TestCase;
 
 class EquipmentControllerTest extends TestCase
 {
     use LazilyRefreshDatabase;
+
+    public function test_index_shows_the_total_unit_count_for_each_equipment(): void
+    {
+        EquipmentFactory::new()->create();
+        $equipment = EquipmentFactory::new()->create();
+        EquipmentUnitFactory::new()->create(['equipment_id' => $equipment->id, 'status' => 'available']);
+        EquipmentUnitFactory::new()->create(['equipment_id' => $equipment->id, 'status' => 'maintenance']);
+
+        $this->actingAs($this->userWithPermission('equipment.viewAny'))
+            ->get(route('equipments.index'))
+            ->assertInertia(fn (Assert $page): Assert => $page
+                ->component('equipments/Index')
+                ->where('equipments.data.0.unitsCount', 2)
+                ->where('equipments.data.1.unitsCount', 0));
+    }
 
     public function test_creating_equipment_generates_a_slug(): void
     {

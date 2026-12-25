@@ -16,6 +16,12 @@ class EquipmentUnitResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $attributes = $this->attributes;
+        if ($request->routeIs('equipment_units.edit') && $attributes && $this->attribute_order) {
+            $orderedKeys = array_fill_keys($this->attribute_order, null);
+            $attributes = array_replace(array_intersect_key($orderedKeys, $attributes), $attributes);
+        }
+
         return [
             'id' => $this->id,
             'equipment_id' => $this->equipment_id,
@@ -23,7 +29,7 @@ class EquipmentUnitResource extends JsonResource
             'asset_tag' => $this->asset_tag,
             'serial_number' => $this->serial_number,
             'status' => $this->status,
-            'attributes' => $this->attributes,
+            'attributes' => $attributes,
             'condition_notes' => $this->condition_notes,
         ];
     }

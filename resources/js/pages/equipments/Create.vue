@@ -50,14 +50,16 @@ const submit = () => {
             <Button
                 :disabled="form.processing"
                 @click="form.create_another = false"
-                class="mt-3">
+                class="mt-3"
+            >
                 Create
             </Button>
             <Button
                 :disabled="form.processing"
                 @click="form.create_another = true"
                 variant="secondary"
-                class="mr-3 ml-3">
+                class="mr-3 ml-3"
+            >
                 Create Another One
             </Button>
             <Button variant="outline" as-child>

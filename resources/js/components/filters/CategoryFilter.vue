@@ -24,7 +24,8 @@ const selectedCategory = defineModel<CategoryOption>('selectedCategory');
     <Combobox
         v-model="selectedCategory"
         @update:model-value="emit('searchByCategory', $event)"
-        by="name">
+        by="name"
+    >
         <ComboboxAnchor as-child>
             <ComboboxTrigger as-child>
                 <Button variant="outline" class="w-[200px] justify-between">
@@ -40,7 +41,8 @@ const selectedCategory = defineModel<CategoryOption>('selectedCategory');
                 <ComboboxItem
                     v-for="category in categories"
                     :key="category.id"
-                    :value="category">
+                    :value="category"
+                >
                     {{ category.name }}
                     <ComboboxItemIndicator>
                         <CheckIcon />

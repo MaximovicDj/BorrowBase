@@ -11,7 +11,7 @@ class EquipmentUnitService
      */
     public function create(array $attributes): EquipmentUnit
     {
-        return EquipmentUnit::create($attributes);
+        return EquipmentUnit::create($this->withAttributeOrder($attributes));
     }
 
     /**
@@ -19,7 +19,20 @@ class EquipmentUnitService
      */
     public function update(EquipmentUnit $equipmentUnit, array $attributes): void
     {
-        $equipmentUnit->update($attributes);
+        $equipmentUnit->update($this->withAttributeOrder($attributes));
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    private function withAttributeOrder(array $data): array
+    {
+        if (array_key_exists('attributes', $data)) {
+            $data['attribute_order'] = $data['attributes'] ? array_keys($data['attributes']) : null;
+        }
+
+        return $data;
     }
 
     public function delete(EquipmentUnit $equipmentUnit): void

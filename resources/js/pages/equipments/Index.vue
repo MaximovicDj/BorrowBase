@@ -38,7 +38,7 @@ defineOptions({
 });
 
 const props = defineProps<{
-    equipments: Paginated<Equipment>;
+    equipments: Paginated<Equipment & { unitsCount: number }>;
     categories: CategoryOption[];
     status: string | null;
     name: string | null;
@@ -82,14 +82,16 @@ const { toggleStatus } = useModelActions(equipments);
         <CategoryFilter
             :categories="categories"
             v-model:selected-category="selectedCategory"
-            @searchByCategory="searchByCategory" />
+            @searchByCategory="searchByCategory"
+        />
 
         <div class="relative w-full max-w-sm">
             <InputNameFilter v-model:name-search="nameSearch" />
 
             <ClearNameSearch
                 @clear="clearNameSearch"
-                :nameSearch="nameSearch" />
+                :nameSearch="nameSearch"
+            />
         </div>
 
         <Button as-child>
@@ -98,13 +100,15 @@ const { toggleStatus } = useModelActions(equipments);
     </div>
 
     <div
-        class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-15 pt-10">
+        class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-15 pt-10"
+    >
         <Table class="rounded-lg border">
             <TableHeader>
                 <TableRow>
                     <TableHead>Name</TableHead>
                     <TableHead class="w-[400px]">Description</TableHead>
                     <TableHead>Category</TableHead>
+                    <TableHead class="text-center">Units</TableHead>
                     <TableHead>Status</TableHead>
                     <TableHead>Actions</TableHead>
                 </TableRow>
@@ -113,10 +117,14 @@ const { toggleStatus } = useModelActions(equipments);
                 <TableRow v-for="equipment in eqData" :key="equipment.id">
                     <TableCell>{{ equipment.name }}</TableCell>
                     <TableCell
-                        class="max-w-[400px] break-words whitespace-normal">
+                        class="max-w-[400px] break-words whitespace-normal"
+                    >
                         {{ equipment.description }}
                     </TableCell>
                     <TableCell>{{ equipment.category?.name ?? '—' }}</TableCell>
+                    <TableCell class="text-center tabular-nums">
+                        {{ equipment.unitsCount }}
+                    </TableCell>
                     <TableCell>
                         <StatusIcons :status="equipment.status" />
                     </TableCell>
@@ -125,21 +133,25 @@ const { toggleStatus } = useModelActions(equipments);
                             <Link :href="equipments.edit.url(equipment)">
                                 <Pencil
                                     class="shrink-0 text-blue-500 hover:text-blue-800"
-                                    :size="20" />
+                                    :size="20"
+                                />
                             </Link>
                             <ToggleIcons
                                 @toggle-status="toggleStatus(equipment)"
-                                :status="equipment.status" />
+                                :status="equipment.status"
+                            />
                             <Link :href="equipments.show.url(equipment)">
                                 <Eye
                                     class="shrink-0 cursor-pointer text-slate-600 hover:text-slate-800"
-                                    :size="20" />
+                                    :size="20"
+                                />
                             </Link>
                             <InventoryDeleteButton
                                 icon-only
                                 resource="equipment"
                                 :name="equipment.name"
-                                :url="equipments.destroy.url(equipment)" />
+                                :url="equipments.destroy.url(equipment)"
+                            />
                         </div>
                     </TableCell>
                 </TableRow>
@@ -151,7 +163,8 @@ const { toggleStatus } = useModelActions(equipments);
 
             <PerPageSelect
                 v-model:perPageNum="perPageNum"
-                @changePerPage="changePerPage" />
+                @changePerPage="changePerPage"
+            />
         </div>
     </div>
 </template>

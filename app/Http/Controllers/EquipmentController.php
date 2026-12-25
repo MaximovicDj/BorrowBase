@@ -29,6 +29,7 @@ class EquipmentController extends Controller
     public function index(IndexEquipmentRequest $request): Response
     {
         $query = Equipment::with('category')
+            ->withCount('equipmentUnits')
             ->latest()->orderByDesc('id')
             ->searchByName($request->validated('name'))
             ->searchByStatus($request->validated('status'))

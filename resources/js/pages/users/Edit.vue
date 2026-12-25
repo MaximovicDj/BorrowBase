@@ -70,7 +70,8 @@ const deleteUser = () => {
                     name="name"
                     id="name"
                     class="mt-2 block w-full"
-                    placeholder="John Doe..." />
+                    placeholder="John Doe..."
+                />
                 <InputError class="mt-2" :message="form.errors.name" />
             </div>
 
@@ -82,7 +83,8 @@ const deleteUser = () => {
                     id="name"
                     class="mt-2 block w-full"
                     placeholder="John Doe..."
-                    disabled />
+                    disabled
+                />
             </div>
 
             <div class="mb-5 flex gap-2">
@@ -104,7 +106,8 @@ const deleteUser = () => {
                                               (id: number) => id !== role.id,
                                           );
                                 }
-                            " />
+                            "
+                        />
                         <Label :for="`role-${role.id}`" class="mr-2">
                             {{ role.name }}
                         </Label>
@@ -122,7 +125,8 @@ const deleteUser = () => {
                 @click="open = true"
                 variant="destructive"
                 class="mr-3 cursor-pointer"
-                type="button">
+                type="button"
+            >
                 Delete User
             </Button>
         </form>

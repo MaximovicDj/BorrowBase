@@ -25,7 +25,8 @@ const { statuses = ['active', 'inactive'] } = defineProps<{
                 <SelectItem
                     v-for="status in statuses"
                     :key="status"
-                    :value="status">
+                    :value="status"
+                >
                     {{ status.charAt(0).toUpperCase() + status.slice(1) }}
                 </SelectItem>
             </SelectGroup>

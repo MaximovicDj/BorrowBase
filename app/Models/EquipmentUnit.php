@@ -9,7 +9,11 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['equipment_id', 'asset_tag', 'serial_number', 'status', 'attributes', 'condition_notes'])]
+/**
+ * @property array<array-key, mixed>|null $attributes
+ * @property list<array-key>|null $attribute_order
+ */
+#[Fillable(['equipment_id', 'asset_tag', 'serial_number', 'status', 'attributes', 'attribute_order', 'condition_notes'])]
 class EquipmentUnit extends Model
 {
     use SearchesByIdentifier, SearchesByUnitStatus;
@@ -19,6 +23,7 @@ class EquipmentUnit extends Model
         return [
             'status' => EquipmentUnitStatus::class,
             'attributes' => 'array',
+            'attribute_order' => 'array',
         ];
     }
 

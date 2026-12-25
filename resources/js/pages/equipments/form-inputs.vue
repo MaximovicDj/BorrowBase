@@ -47,23 +47,27 @@ const props = defineProps<{
                 name="name"
                 id="name"
                 placeholder="Laptop Dell 5500"
-                class="mt-2 block w-full" />
+                class="mt-2 block w-full"
+            />
             <InputError
                 v-if="form.errors.name"
                 :message="form.errors.name"
-                class="mt-2" />
+                class="mt-2"
+            />
         </div>
 
         <div class="my-3">
             <Label for="categories" class="mb-3">Category:</Label>
             <Combobox
                 v-model="form.category_id"
-                @update:model-value="form.clearErrors('category_id')">
+                @update:model-value="form.clearErrors('category_id')"
+            >
                 <ComboboxAnchor as-child>
                     <ComboboxTrigger as-child>
                         <Button
                             variant="outline"
-                            class="w-[300px] justify-between">
+                            class="w-[300px] justify-between"
+                        >
                             {{
                                 props.categories.find(
                                     (category) =>
@@ -84,13 +88,15 @@ const props = defineProps<{
                                     (category) =>
                                         String(category.id) === String(value),
                                 )?.name ?? ''
-                        " />
+                        "
+                    />
                     <ComboboxEmpty>No category found.</ComboboxEmpty>
                     <ComboboxGroup class="max-h-[350px] overflow-y-auto">
                         <ComboboxItem
                             v-for="category in props.categories"
                             :key="category.id"
-                            :value="String(category.id)">
+                            :value="String(category.id)"
+                        >
                             {{ category.name }}
                             <ComboboxItemIndicator>
                                 <CheckIcon />
@@ -103,7 +109,8 @@ const props = defineProps<{
             <InputError
                 v-if="form.errors.category_id"
                 :message="form.errors.category_id"
-                class="mt-2" />
+                class="mt-2"
+            />
         </div>
 
         <div>
@@ -113,7 +120,8 @@ const props = defineProps<{
                 id="description"
                 name="description"
                 class="mt-2 block w-full"
-                placeholder="Brand new Dell laptop 500. 8gb Ram and NVME memory. SSD.." />
+                placeholder="Brand new Dell laptop 500. 8gb Ram and NVME memory. SSD.."
+            />
 
             <InputError :message="form.errors.description" class="mt-2" />
         </div>

@@ -90,12 +90,14 @@ const { toggleStatus } = useModelActions(users);
 
             <ClearNameSearch
                 @clear="clearNameSearch"
-                :nameSearch="nameSearch" />
+                :nameSearch="nameSearch"
+            />
         </div>
     </div>
 
     <div
-        class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-15 pt-10">
+        class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-15 pt-10"
+    >
         <Table class="rounded-lg border">
             <TableHeader>
                 <TableRow>
@@ -124,16 +126,19 @@ const { toggleStatus } = useModelActions(users);
                                 <Link :href="users.edit.url(user)">
                                     <Pencil
                                         class="shrink-0 text-blue-500 hover:text-blue-800"
-                                        :size="20" />
+                                        :size="20"
+                                    />
                                 </Link>
 
                                 <ToggleIcons
                                     @toggle-status="toggleStatus(user)"
-                                    :status="user.status" />
+                                    :status="user.status"
+                                />
                                 <Link :href="users.show.url(user)">
                                     <Eye
                                         class="shrink-0 cursor-pointer text-slate-600 hover:text-slate-800"
-                                        :size="20" />
+                                        :size="20"
+                                    />
                                 </Link>
                             </div>
                         </TableCell>
@@ -147,7 +152,8 @@ const { toggleStatus } = useModelActions(users);
 
             <PerPageSelect
                 v-model:perPageNum="perPageNum"
-                @changePerPage="changePerPage" />
+                @changePerPage="changePerPage"
+            />
         </div>
     </div>
 </template>

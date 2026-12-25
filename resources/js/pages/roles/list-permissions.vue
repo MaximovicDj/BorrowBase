@@ -14,12 +14,14 @@ defineProps({
         <fieldset
             v-for="(permissions, group) in permissionGroups"
             :key="group"
-            class="space-y-3 rounded-md border p-4">
+            class="space-y-3 rounded-md border p-4"
+        >
             <legend class="px-1 text-sm font-semibold">{{ group }}</legend>
             <div
                 v-for="permission in permissions"
                 :key="permission.id"
-                class="flex items-center gap-2">
+                class="flex items-center gap-2"
+            >
                 <Checkbox
                     :id="`permission-${permission.id}`"
                     :model-value="form.permissions.includes(permission.id)"
@@ -31,7 +33,8 @@ defineProps({
                                       (id: number) => id !== permission.id,
                                   );
                         }
-                    " />
+                    "
+                />
                 <Label :for="`permission-${permission.id}`">
                     {{ permission.name }}
                 </Label>

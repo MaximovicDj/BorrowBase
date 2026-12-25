@@ -75,23 +75,27 @@ const hasActions = () =>
                 variant="ghost"
                 size="icon"
                 aria-label="Reset filters"
-                @click="clearAllSearch">
+                @click="clearAllSearch"
+            >
                 <RefreshCw />
             </Button>
 
             <StatusFilter
                 v-model:status-search="statusSearch"
-                :statuses="statuses" />
+                :statuses="statuses"
+            />
 
             <div class="relative w-full max-w-sm">
                 <InputNameFilter
                     v-model:name-search="nameSearch"
                     placeholder="Search by asset tag or serial number..."
-                    aria-label="Search by asset tag or serial number" />
+                    aria-label="Search by asset tag or serial number"
+                />
 
                 <ClearNameSearch
                     :name-search="nameSearch"
-                    @clear="clearNameSearch" />
+                    @clear="clearNameSearch"
+                />
             </div>
             <Button v-if="can(permissions.EquipmentUnitCreate)" as-child>
                 <Link :href="equipmentUnitRoutes.create()">
@@ -115,7 +119,8 @@ const hasActions = () =>
             <TableBody>
                 <TableEmpty
                     v-if="!equipmentUnits.data.length"
-                    :colspan="hasActions() ? 7 : 6">
+                    :colspan="hasActions() ? 7 : 6"
+                >
                     No equipment units found.
                 </TableEmpty>
                 <TableRow v-for="unit in equipmentUnits.data" :key="unit.id">
@@ -133,7 +138,8 @@ const hasActions = () =>
                         <UnitAttributes :attributes="unit.attributes" />
                     </TableCell>
                     <TableCell
-                        class="max-w-[400px] break-words whitespace-normal">
+                        class="max-w-[400px] break-words whitespace-normal"
+                    >
                         {{ unit.condition_notes || '—' }}
                     </TableCell>
                     <TableCell v-if="hasActions()">
@@ -141,24 +147,29 @@ const hasActions = () =>
                             <Link
                                 v-if="can(permissions.EquipmentUnitUpdate)"
                                 :href="equipmentUnitRoutes.edit(unit.id)"
-                                :aria-label="'Edit ' + unit.asset_tag">
+                                :aria-label="'Edit ' + unit.asset_tag"
+                            >
                                 <Pencil
                                     class="text-blue-500 hover:text-blue-800"
-                                    :size="20" />
+                                    :size="20"
+                                />
                             </Link>
                             <Link
                                 v-if="can(permissions.EquipmentUnitView)"
                                 :href="equipmentUnitRoutes.show(unit.id)"
-                                :aria-label="'View ' + unit.asset_tag">
+                                :aria-label="'View ' + unit.asset_tag"
+                            >
                                 <Eye
                                     class="text-slate-600 hover:text-slate-800"
-                                    :size="20" />
+                                    :size="20"
+                                />
                             </Link>
                             <button
                                 v-if="can(permissions.EquipmentUnitDelete)"
                                 class="cursor-pointer text-red-500 hover:text-red-800"
                                 :aria-label="'Delete ' + unit.asset_tag"
-                                @click="confirmDelete(unit)">
+                                @click="confirmDelete(unit)"
+                            >
                                 <Trash2 :size="20" />
                             </button>
                         </div>
@@ -169,17 +180,20 @@ const hasActions = () =>
 
         <div
             v-if="equipmentUnits.meta.total"
-            class="mt-10 flex flex-col items-center gap-3">
+            class="mt-10 flex flex-col items-center gap-3"
+        >
             <Pagination :meta="equipmentUnits.meta" @change-page="changePage" />
 
             <PerPageSelect
                 v-model:per-page-num="perPageNum"
-                @change-per-page="changePerPage" />
+                @change-per-page="changePerPage"
+            />
         </div>
 
         <DeleteAlert
             v-model:open="open"
             :table="'equipment unit ' + pendingDelete?.asset_tag"
-            @delete="deleteUnit" />
+            @delete="deleteUnit"
+        />
     </div>
 </template>

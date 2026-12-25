@@ -26,7 +26,8 @@ defineProps({
                 <SelectItem
                     v-for="role in roles"
                     :value="role.name"
-                    :key="role.id">
+                    :key="role.id"
+                >
                     {{ role.name }}
                 </SelectItem>
             </SelectGroup>
