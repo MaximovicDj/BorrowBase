@@ -22,7 +22,9 @@ export function usePermissionGroups(permissions: ComputedRef<Permission[]>) {
         }
 
         return Object.fromEntries(
-            Object.entries(groups).sort(([firstGroup], [secondGroup]) => firstGroup.localeCompare(secondGroup)),
+            Object.entries(groups).sort(([firstGroup], [secondGroup]) =>
+                firstGroup.localeCompare(secondGroup),
+            ),
         );
     });
 }

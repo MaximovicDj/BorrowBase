@@ -9,6 +9,12 @@ export type User = {
     [key: string]: unknown;
 };
 
+export type UserDetails = Pick<User, 'id' | 'name' | 'email'> & {
+    joined: string | null;
+    status: boolean;
+    roles: (Permission & { permissions?: Permission[] })[];
+};
+
 export type Auth = {
     user: User | null;
     roles: string[];

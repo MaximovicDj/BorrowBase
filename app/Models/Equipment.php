@@ -20,11 +20,13 @@ class Equipment extends Model
         return ['status' => 'boolean'];
     }
 
+    /** @return BelongsTo<Category, $this> */
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
 
+    /** @return HasMany<EquipmentUnit, $this> */
     public function equipmentUnits(): HasMany
     {
         return $this->hasMany(EquipmentUnit::class);

@@ -9,10 +9,10 @@ defineOptions({
         breadcrumbs: [
             {
                 title: 'Equipment Units',
-                href: routes.index()
+                href: routes.index(),
             },
             {
-                title: 'Create Equipment Unit'
+                title: 'Create Equipment Unit',
             },
         ],
     },

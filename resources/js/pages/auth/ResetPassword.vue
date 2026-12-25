@@ -43,8 +43,7 @@ const inputEmail = ref(props.email);
                     autocomplete="email"
                     v-model="inputEmail"
                     class="mt-1 block w-full"
-                    readonly
-                />
+                    readonly />
                 <InputError :message="errors.email" class="mt-2" />
             </div>
 
@@ -57,8 +56,7 @@ const inputEmail = ref(props.email);
                     class="mt-1 block w-full"
                     autofocus
                     placeholder="Password"
-                    :passwordrules="passwordRules"
-                />
+                    :passwordrules="passwordRules" />
                 <InputError :message="errors.password" />
             </div>
 
@@ -70,8 +68,7 @@ const inputEmail = ref(props.email);
                     autocomplete="new-password"
                     class="mt-1 block w-full"
                     placeholder="Confirm password"
-                    :passwordrules="passwordRules"
-                />
+                    :passwordrules="passwordRules" />
                 <InputError :message="errors.password_confirmation" />
             </div>
 

@@ -8,6 +8,7 @@ use App\Models\EquipmentUnit;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+/** @method array{equipment_id: int|string, asset_tag: string, serial_number?: string|null, status: string, attributes?: array<array-key, mixed>|null, condition_notes?: string|null} validated() */
 class StoreEquipmentUnitRequest extends FormRequest
 {
     use HandlesEquipmentUnitAttributes;
@@ -17,6 +18,7 @@ class StoreEquipmentUnitRequest extends FormRequest
         return $this->user()->can('create', EquipmentUnit::class);
     }
 
+    /** @return array<string, list<string|object>> */
     public function rules(): array
     {
         return [

@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Builder;
 
 trait SearchesByRole
 {
+    /** @param Builder<static> $query */
     #[Scope]
     protected function searchByRole(Builder $query, ?string $role): void
     {

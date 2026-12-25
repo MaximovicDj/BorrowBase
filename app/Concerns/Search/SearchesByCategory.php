@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 
 trait SearchesByCategory
 {
+    /** @param Builder<static> $query */
     #[Scope]
     protected function searchByCategory(Builder $query, ?int $category): void
     {

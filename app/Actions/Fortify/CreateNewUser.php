@@ -32,6 +32,7 @@ class CreateNewUser implements CreatesNewUsers
         ]);
 
         $user->assignRole(RoleEnum::Staff);
+
         return $user;
     }
 }

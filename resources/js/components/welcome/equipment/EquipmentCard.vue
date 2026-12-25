@@ -1,6 +1,4 @@
-<script setup lang="ts">
-
-</script>
+<script setup lang="ts"></script>
 
 <template>
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -14,13 +12,12 @@
                     width="400"
                     height="300"
                     loading="lazy"
-                    class="aspect-[4/3] w-full object-contain"
-                />
+                    class="aspect-[4/3] w-full object-contain" />
             </div>
 
             <div class="flex flex-1 flex-col p-5">
                 <p
-                    class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    class="text-xs font-semibold tracking-wide text-slate-500 uppercase">
                     Laptops
                 </p>
                 <h3 class="mt-2 text-lg font-bold">Dell Latitude Laptop</h3>
@@ -50,13 +47,12 @@
                     width="400"
                     height="300"
                     loading="lazy"
-                    class="aspect-[4/3] w-full object-contain"
-                />
+                    class="aspect-[4/3] w-full object-contain" />
             </div>
 
             <div class="flex flex-1 flex-col p-5">
                 <p
-                    class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    class="text-xs font-semibold tracking-wide text-slate-500 uppercase">
                     Cameras
                 </p>
                 <h3 class="mt-2 text-lg font-bold">Canon Camera</h3>
@@ -86,13 +82,12 @@
                     width="400"
                     height="300"
                     loading="lazy"
-                    class="aspect-[4/3] w-full object-contain"
-                />
+                    class="aspect-[4/3] w-full object-contain" />
             </div>
 
             <div class="flex flex-1 flex-col p-5">
                 <p
-                    class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    class="text-xs font-semibold tracking-wide text-slate-500 uppercase">
                     Tools
                 </p>
                 <h3 class="mt-2 text-lg font-bold">Bosch Cordless Drill</h3>
@@ -122,13 +117,12 @@
                     width="400"
                     height="300"
                     loading="lazy"
-                    class="aspect-[4/3] w-full object-contain"
-                />
+                    class="aspect-[4/3] w-full object-contain" />
             </div>
 
             <div class="flex flex-1 flex-col p-5">
                 <p
-                    class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    class="text-xs font-semibold tracking-wide text-slate-500 uppercase">
                     Projectors
                 </p>
                 <h3 class="mt-2 text-lg font-bold">Portable Projector</h3>

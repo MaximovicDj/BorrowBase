@@ -28,8 +28,7 @@ defineExpose({
             ref="inputRef"
             :type="showPassword ? 'text' : 'password'"
             :class="cn('pr-10', props.class)"
-            v-bind="$attrs"
-        />
+            v-bind="$attrs" />
         <button
             type="button"
             @click="showPassword = !showPassword"

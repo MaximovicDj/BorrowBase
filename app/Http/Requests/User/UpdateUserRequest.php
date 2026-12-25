@@ -5,6 +5,7 @@ namespace App\Http\Requests\User;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
+/** @method array{name: string, status?: bool|int|string|null, role?: array<int, int|string>|null} validated() */
 class UpdateUserRequest extends FormRequest
 {
     /**

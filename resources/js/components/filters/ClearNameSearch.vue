@@ -1,18 +1,16 @@
 <script setup lang="ts">
-
 defineProps({
-    nameSearch: String
-})
+    nameSearch: String,
+});
 
-const emit = defineEmits(['clear'])
-
+const emit = defineEmits(['clear']);
 </script>
 
 <template>
     <div
         v-if="nameSearch"
         @click="emit('clear')"
-        class="absolute inset-y-0 right-0 flex items-center pr-3 cursor-pointer">
+        class="absolute inset-y-0 right-0 flex cursor-pointer items-center pr-3">
         <svg
             class="h-4 w-4 text-gray-400 hover:text-gray-600"
             aria-hidden="true"
@@ -24,9 +22,7 @@ const emit = defineEmits(['clear'])
             <path
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                d="M6 18 18 6M6 6l12 12"
-            />
+                d="M6 18 18 6M6 6l12 12" />
         </svg>
     </div>
 </template>
-

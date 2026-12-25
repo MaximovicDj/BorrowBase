@@ -2,9 +2,11 @@
 
 namespace App\Http\Resources;
 
+use App\Models\EquipmentUnit;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+/** @mixin EquipmentUnit */
 class EquipmentUnitResource extends JsonResource
 {
     /**

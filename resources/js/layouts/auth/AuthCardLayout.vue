@@ -25,8 +25,7 @@ defineProps<{
                 class="flex items-center gap-2 self-center font-medium">
                 <div class="flex h-9 w-9 items-center justify-center">
                     <AppLogoIcon
-                        class="size-9 fill-current text-black dark:text-white"
-                    />
+                        class="size-9 fill-current text-black dark:text-white" />
                 </div>
             </Link>
 
@@ -39,7 +38,7 @@ defineProps<{
                         </CardDescription>
                     </CardHeader>
                     <CardContent class="px-10 py-8">
-                        <slot/>
+                        <slot />
                     </CardContent>
                 </Card>
             </div>

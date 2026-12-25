@@ -7,6 +7,7 @@ use App\Enum\EquipmentUnitStatus;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+/** @method array{equipment_id: int|string, asset_tag: string, serial_number?: string|null, status: string, attributes?: array<array-key, mixed>|null, condition_notes?: string|null} validated() */
 class UpdateEquipmentUnitRequest extends FormRequest
 {
     use HandlesEquipmentUnitAttributes;
@@ -16,6 +17,7 @@ class UpdateEquipmentUnitRequest extends FormRequest
         return $this->user()->can('update', $this->route('equipment_unit'));
     }
 
+    /** @return array<string, list<string|object>> */
     public function rules(): array
     {
         $unit = $this->route('equipment_unit');

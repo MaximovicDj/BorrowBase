@@ -10,6 +10,7 @@ use App\Http\Resources\EquipmentUnitResource;
 use App\Models\Equipment;
 use App\Models\EquipmentUnit;
 use App\Services\EquipmentUnitService;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
@@ -35,7 +36,7 @@ class EquipmentUnitController extends Controller
         return Inertia::render('equipment_units/Index', [
             'equipmentUnits' => EquipmentUnitResource::collection($units),
             'name' => $name,
-            'status' => $status?->value ?? 'all',
+            'status' => $status->value ?? 'all',
             'statuses' => EquipmentUnitStatus::cases(),
         ]);
     }
@@ -90,6 +91,7 @@ class EquipmentUnitController extends Controller
         return to_route('equipment_units.index')->with('success', 'Equipment unit deleted successfully.');
     }
 
+    /** @return array{equipments: Collection<int, Equipment>, statuses: list<EquipmentUnitStatus>} */
     private function formOptions(): array
     {
         return [

@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import {Head, Link} from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 import type { Paginated, User } from '@/types';
 import users from '@/routes/users';
-import {computed} from "vue";
-import {Eye, Pencil, RefreshCw} from "@lucide/vue";
-import Pagination from "@/components/Pagination.vue";
-import {useGlobalFilters} from "@/composables/useGlobalFilters";
-import {useModelActions} from "@/composables/useModelActions";
-import StatusFilter from "@/components/filters/StatusFilter.vue";
-import InputNameFilter from "@/components/filters/InputNameFilter.vue";
-import ClearNameSearch from "@/components/filters/ClearNameSearch.vue";
-import RoleFilter from "@/components/filters/RoleFilter.vue";
+import { computed } from 'vue';
+import { Eye, Pencil, RefreshCw } from '@lucide/vue';
+import Pagination from '@/components/Pagination.vue';
+import { useGlobalFilters } from '@/composables/useGlobalFilters';
+import { useModelActions } from '@/composables/useModelActions';
+import StatusFilter from '@/components/filters/StatusFilter.vue';
+import InputNameFilter from '@/components/filters/InputNameFilter.vue';
+import ClearNameSearch from '@/components/filters/ClearNameSearch.vue';
+import RoleFilter from '@/components/filters/RoleFilter.vue';
 
 import {
     Table,
@@ -19,10 +19,10 @@ import {
     TableHead,
     TableHeader,
     TableRow,
-} from '@/components/ui/table'
-import ToggleIcons from "@/components/ToggleIcons.vue";
-import StatusIcons from "@/components/StatusIcons.vue";
-import PerPageSelect from "../../components/PerPageSelect.vue";
+} from '@/components/ui/table';
+import ToggleIcons from '@/components/ToggleIcons.vue';
+import StatusIcons from '@/components/StatusIcons.vue';
+import PerPageSelect from '../../components/PerPageSelect.vue';
 
 defineOptions({
     layout: {
@@ -52,8 +52,8 @@ const props = defineProps<{
 }>();
 
 const allUsers = computed(() => props.users.data);
-const meta = computed(() => props.users.meta)
-const allRoles = computed(() => props.roles)
+const meta = computed(() => props.users.meta);
+const allRoles = computed(() => props.roles);
 
 const {
     nameSearch,
@@ -63,24 +63,22 @@ const {
     changePerPage,
     clearAllSearch,
     clearNameSearch,
-    changePage
+    changePage,
 } = useGlobalFilters({
     name: props.name ?? '',
     status: props.status ?? '',
     role: props.role ?? '',
     routePath: users,
-    perPage: meta.value.per_page
+    perPage: meta.value.per_page,
 });
 
-const { toggleStatus } = useModelActions(users)
-
-
+const { toggleStatus } = useModelActions(users);
 </script>
 
 <template>
     <Head title="Users" />
 
-    <div class="flex items-center justify-end mt-5 pl-15 pr-15 gap-3">
+    <div class="mt-5 flex items-center justify-end gap-3 pr-15 pl-15">
         <RefreshCw @click="clearAllSearch" class="cursor-pointer" />
 
         <StatusFilter v-model:status-search="statusSearch" />
@@ -92,14 +90,13 @@ const { toggleStatus } = useModelActions(users)
 
             <ClearNameSearch
                 @clear="clearNameSearch"
-                :nameSearch="nameSearch"
-            />
+                :nameSearch="nameSearch" />
         </div>
     </div>
 
     <div
         class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-15 pt-10">
-        <Table class="border rounded-lg">
+        <Table class="rounded-lg border">
             <TableHeader>
                 <TableRow>
                     <TableHead>Name</TableHead>
@@ -127,19 +124,16 @@ const { toggleStatus } = useModelActions(users)
                                 <Link :href="users.edit.url(user)">
                                     <Pencil
                                         class="shrink-0 text-blue-500 hover:text-blue-800"
-                                        :size="20"
-                                    />
+                                        :size="20" />
                                 </Link>
 
                                 <ToggleIcons
                                     @toggle-status="toggleStatus(user)"
-                                    :status="user.status"
-                                />
+                                    :status="user.status" />
                                 <Link :href="users.show.url(user)">
                                     <Eye
                                         class="shrink-0 cursor-pointer text-slate-600 hover:text-slate-800"
-                                        :size="20"
-                                    />
+                                        :size="20" />
                                 </Link>
                             </div>
                         </TableCell>
@@ -153,8 +147,7 @@ const { toggleStatus } = useModelActions(users)
 
             <PerPageSelect
                 v-model:perPageNum="perPageNum"
-                @changePerPage="changePerPage"
-            />
+                @changePerPage="changePerPage" />
         </div>
     </div>
 </template>

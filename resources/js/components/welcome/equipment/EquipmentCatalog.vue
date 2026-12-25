@@ -1,6 +1,4 @@
-<script setup lang="ts">
-
-</script>
+<script setup lang="ts"></script>
 
 <template>
     <div class="mb-6">
@@ -18,7 +16,7 @@
                 Search equipment
             </label>
             <svg
-                class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"
+                class="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-slate-400"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -31,8 +29,7 @@
                 id="equipment-search"
                 type="search"
                 placeholder="Search equipment..."
-                class="w-full rounded-lg border border-slate-300 bg-white py-3 pl-12 pr-4 text-sm outline-none transition placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
-            />
+                class="w-full rounded-lg border border-slate-300 bg-white py-3 pr-4 pl-12 text-sm transition outline-none placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" />
         </div>
 
         <div>
@@ -51,7 +48,7 @@
         </div>
 
         <label
-            class="flex cursor-pointer items-center gap-3 whitespace-nowrap text-sm">
+            class="flex cursor-pointer items-center gap-3 text-sm whitespace-nowrap">
             <input type="checkbox" class="h-4 w-4 accent-emerald-700" />
             Available only
         </label>

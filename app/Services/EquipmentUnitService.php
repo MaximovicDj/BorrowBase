@@ -7,7 +7,7 @@ use App\Models\EquipmentUnit;
 class EquipmentUnitService
 {
     /**
-     * @param  array{equipment_id: int|string, asset_tag: string, serial_number?: string|null, status: string, attributes?: array|null, condition_notes?: string|null}  $attributes
+     * @param  array{equipment_id: int|string, asset_tag: string, serial_number?: string|null, status: string, attributes?: array<array-key, mixed>|null, condition_notes?: string|null}  $attributes
      */
     public function create(array $attributes): EquipmentUnit
     {
@@ -15,7 +15,7 @@ class EquipmentUnitService
     }
 
     /**
-     * @param  array{equipment_id: int|string, asset_tag: string, serial_number?: string|null, status: string, attributes?: array|null, condition_notes?: string|null}  $attributes
+     * @param  array{equipment_id: int|string, asset_tag: string, serial_number?: string|null, status: string, attributes?: array<array-key, mixed>|null, condition_notes?: string|null}  $attributes
      */
     public function update(EquipmentUnit $equipmentUnit, array $attributes): void
     {

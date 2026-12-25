@@ -24,4 +24,3 @@
         </div>
     </footer>
 </template>
-

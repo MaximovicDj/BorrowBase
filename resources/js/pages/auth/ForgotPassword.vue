@@ -40,8 +40,7 @@ defineProps<{
                     name="email"
                     autocomplete="off"
                     v-focus
-                    placeholder="email@example.com"
-                />
+                    placeholder="email@example.com" />
                 <InputError :message="errors.email" />
             </div>
 

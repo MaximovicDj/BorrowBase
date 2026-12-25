@@ -128,6 +128,7 @@ class EquipmentController extends Controller
         $this->equipmentService->toggleStatus($equipment);
     }
 
+    /** @return Collection<int, Category> */
     private function getCategories(): Collection
     {
         return Category::select('id', 'name')

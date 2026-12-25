@@ -1,22 +1,23 @@
 <script setup lang="ts">
-
 import {
-    Combobox, ComboboxAnchor, ComboboxEmpty,
+    Combobox,
+    ComboboxAnchor,
+    ComboboxEmpty,
     ComboboxGroup,
     ComboboxInput,
     ComboboxItem,
     ComboboxItemIndicator,
-    ComboboxList, ComboboxTrigger
-} from "@/components/ui/combobox";
-import {Button} from "@/components/ui/button";
-import { CheckIcon, ChevronsUpDownIcon } from '@lucide/vue'
+    ComboboxList,
+    ComboboxTrigger,
+} from '@/components/ui/combobox';
+import { Button } from '@/components/ui/button';
+import { CheckIcon, ChevronsUpDownIcon } from '@lucide/vue';
 
 import type { CategoryOption } from '@/types';
 
 defineProps<{ categories: CategoryOption[] }>();
-const emit = defineEmits(['searchByCategory'])
-const selectedCategory = defineModel<CategoryOption>('selectedCategory')
-
+const emit = defineEmits(['searchByCategory']);
+const selectedCategory = defineModel<CategoryOption>('selectedCategory');
 </script>
 
 <template>
@@ -42,11 +43,10 @@ const selectedCategory = defineModel<CategoryOption>('selectedCategory')
                     :value="category">
                     {{ category.name }}
                     <ComboboxItemIndicator>
-                        <CheckIcon/>
+                        <CheckIcon />
                     </ComboboxItemIndicator>
                 </ComboboxItem>
             </ComboboxGroup>
         </ComboboxList>
     </Combobox>
 </template>
-

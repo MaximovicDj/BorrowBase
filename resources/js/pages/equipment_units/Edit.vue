@@ -26,7 +26,6 @@ defineProps<
         <FormInputs
             :equipments="equipments"
             :statuses="statuses"
-            :unit="equipmentUnit.data"
-        />
+            :unit="equipmentUnit.data" />
     </div>
 </template>

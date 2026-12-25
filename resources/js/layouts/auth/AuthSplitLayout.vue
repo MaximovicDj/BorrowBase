@@ -38,7 +38,7 @@ defineProps<{
                         {{ description }}
                     </p>
                 </div>
-                <slot/>
+                <slot />
             </div>
         </div>
     </div>

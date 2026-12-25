@@ -70,7 +70,6 @@ function deleteItem() {
         <DeleteAlert
             v-model:open="open"
             :table="label.toLowerCase() + ' “' + name + '”'"
-            @delete="deleteItem"
-        />
+            @delete="deleteItem" />
     </div>
 </template>

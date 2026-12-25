@@ -6,6 +6,7 @@ use App\Models\Role;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
+/** @method array{name: string} validated() */
 class StoreRoleRequest extends FormRequest
 {
     /**

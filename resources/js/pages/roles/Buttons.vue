@@ -1,16 +1,15 @@
 <script setup lang="ts">
-import roles from "@/routes/roles";
-import {Button} from "@/components/ui/button";
-import {Link} from "@inertiajs/vue3";
+import roles from '@/routes/roles';
+import { Button } from '@/components/ui/button';
+import { Link } from '@inertiajs/vue3';
 
 defineProps({
-    form: Object,
+    form: { type: Object, required: true },
     edit: {
         type: Boolean,
-        default: false
-    }
-})
-
+        default: false,
+    },
+});
 </script>
 
 <template>
@@ -26,11 +25,10 @@ defineProps({
         :disabled="form.processing"
         @click="form.save_another = true"
         variant="secondary"
-        class="ml-3 mr-3">
+        class="mr-3 ml-3">
         Create Another One
     </Button>
     <Button variant="outline" as-child>
         <Link :href="roles.index.url()">Back to the List</Link>
     </Button>
 </template>
-

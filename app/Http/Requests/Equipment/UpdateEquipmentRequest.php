@@ -6,6 +6,7 @@ use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+/** @method array{name: string, category_id: int|string, description?: string|null, status?: bool|int|string|null} validated() */
 class UpdateEquipmentRequest extends FormRequest
 {
     /**
