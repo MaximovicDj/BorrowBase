@@ -100,7 +100,8 @@ const administrationItems = computed<NavItem[]>(() => [
             <NavMain
                 title="Administration"
                 :items="administrationItems"
-                class="mt-auto" />
+                class="mt-auto"
+            />
         </SidebarContent>
 
         <SidebarFooter>

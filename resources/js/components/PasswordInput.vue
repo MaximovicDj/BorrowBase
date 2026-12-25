@@ -28,7 +28,8 @@ defineExpose({
             ref="inputRef"
             :type="showPassword ? 'text' : 'password'"
             :class="cn('pr-10', props.class)"
-            v-bind="$attrs" />
+            v-bind="$attrs"
+        />
         <button
             type="button"
             @click="showPassword = !showPassword"
@@ -38,7 +39,8 @@ defineExpose({
                 )
             "
             :aria-label="showPassword ? 'Hide password' : 'Show password'"
-            :tabindex="-1">
+            :tabindex="-1"
+        >
             <EyeOff v-if="showPassword" class="size-4" />
             <Eye v-else class="size-4" />
         </button>

@@ -18,7 +18,8 @@ defineProps<Props>();
         viewBox="0 0 32 32"
         fill="currentColor"
         :class="className"
-        v-bind="$attrs">
+        v-bind="$attrs"
+    >
         <path d="M16 3 2 10h28L16 3Z" />
         <rect x="5" y="12" width="22" height="2" rx="0.5" />
         <rect x="6" y="15" width="4" height="11" rx="0.5" />

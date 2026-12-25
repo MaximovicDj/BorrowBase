@@ -25,7 +25,8 @@ defineOptions({
         <Heading
             variant="small"
             title="Appearance settings"
-            description="Update the appearance settings for your account" />
+            description="Update the appearance settings for your account"
+        />
         <AppearanceTabs />
     </div>
 </template>

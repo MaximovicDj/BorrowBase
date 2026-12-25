@@ -60,17 +60,20 @@ const permissionGroups = usePermissionGroups(
                     </p>
                     <div
                         v-if="Object.keys(permissionGroups).length"
-                        class="grid gap-4 sm:grid-cols-2">
+                        class="grid gap-4 sm:grid-cols-2"
+                    >
                         <section
                             v-for="(permissions, group) in permissionGroups"
                             :key="group"
-                            class="space-y-3 rounded-md border p-4">
+                            class="space-y-3 rounded-md border p-4"
+                        >
                             <h3 class="text-sm font-semibold">{{ group }}</h3>
                             <div class="flex flex-wrap gap-2">
                                 <Badge
                                     v-for="permission in permissions"
                                     :key="permission.id"
-                                    variant="secondary">
+                                    variant="secondary"
+                                >
                                     {{ permission.name }}
                                 </Badge>
                             </div>

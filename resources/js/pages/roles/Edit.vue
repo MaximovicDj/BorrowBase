@@ -88,7 +88,8 @@ const deleteRole = () => {
             <ListPermissions
                 :permission-groups="permissionGroups"
                 :permissions="props.permissions"
-                :form="form" />
+                :form="form"
+            />
 
             <Buttons :form="form" :edit="true" />
         </form>

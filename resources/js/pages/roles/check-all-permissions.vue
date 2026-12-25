@@ -24,7 +24,8 @@ defineProps<{
                         ? props.permissions.map((permission) => permission.id)
                         : [];
                 }
-            " />
+            "
+        />
         <Label for="check-all">Check All</Label>
     </div>
 </template>

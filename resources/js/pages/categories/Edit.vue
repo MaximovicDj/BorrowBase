@@ -56,7 +56,8 @@ const submitForm = () => {
                 <InventoryDeleteButton
                     resource="categories"
                     :name="props.category.name"
-                    :url="categories.destroy.url(props.category)" />
+                    :url="categories.destroy.url(props.category)"
+                />
             </div>
         </form>
     </div>

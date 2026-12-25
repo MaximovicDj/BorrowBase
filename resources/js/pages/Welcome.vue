@@ -15,17 +15,20 @@ import Header from '@/components/welcome/Header.vue';
     </Head>
 
     <div
-        class="flex min-h-screen flex-col bg-white text-[#1b1b18] lg:justify-center">
+        class="flex min-h-screen flex-col bg-white text-[#1b1b18] lg:justify-center"
+    >
         <Header />
 
         <div
-            class="opacity-100 transition-opacity duration-750 lg:grow starting:opacity-0">
+            class="opacity-100 transition-opacity duration-750 lg:grow starting:opacity-0"
+        >
             <main>
                 <Hero />
 
                 <section
                     id="equipment"
-                    class="mx-auto max-w-7xl scroll-mt-6 bg-white px-6 py-10">
+                    class="mx-auto max-w-7xl scroll-mt-6 bg-white px-6 py-10"
+                >
                     <EquipmentCatalog />
                     <EquipmentCard />
                 </section>

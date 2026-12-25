@@ -17,7 +17,8 @@ defineProps({
         :disabled="form.processing"
         @click="form.save_another = false"
         class="mt-3"
-        :class="{ 'mr-3': edit }">
+        :class="{ 'mr-3': edit }"
+    >
         Create
     </Button>
     <Button
@@ -25,7 +26,8 @@ defineProps({
         :disabled="form.processing"
         @click="form.save_another = true"
         variant="secondary"
-        class="mr-3 ml-3">
+        class="mr-3 ml-3"
+    >
         Create Another One
     </Button>
     <Button variant="outline" as-child>

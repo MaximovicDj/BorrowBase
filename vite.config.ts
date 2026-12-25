@@ -70,7 +70,7 @@ export default defineConfig({
             {
                 files: ['**/*.vue'],
                 options: {
-                    bracketSameLine: true,
+                    bracketSameLine: false,
                     htmlWhitespaceSensitivity: 'ignore',
                 },
             },

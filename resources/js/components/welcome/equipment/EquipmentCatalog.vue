@@ -21,7 +21,8 @@
                 fill="none"
                 stroke="currentColor"
                 stroke-width="2"
-                aria-hidden="true">
+                aria-hidden="true"
+            >
                 <circle cx="11" cy="11" r="7" />
                 <path d="m16 16 4 4" />
             </svg>
@@ -29,7 +30,8 @@
                 id="equipment-search"
                 type="search"
                 placeholder="Search equipment..."
-                class="w-full rounded-lg border border-slate-300 bg-white py-3 pr-4 pl-12 text-sm transition outline-none placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" />
+                class="w-full rounded-lg border border-slate-300 bg-white py-3 pr-4 pl-12 text-sm transition outline-none placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+            />
         </div>
 
         <div>
@@ -38,7 +40,8 @@
             </label>
             <select
                 id="equipment-category"
-                class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100">
+                class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+            >
                 <option value="">All categories</option>
                 <option value="laptops">Laptops</option>
                 <option value="cameras">Cameras</option>
@@ -48,7 +51,8 @@
         </div>
 
         <label
-            class="flex cursor-pointer items-center gap-3 text-sm whitespace-nowrap">
+            class="flex cursor-pointer items-center gap-3 text-sm whitespace-nowrap"
+        >
             <input type="checkbox" class="h-4 w-4 accent-emerald-700" />
             Available only
         </label>

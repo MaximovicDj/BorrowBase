@@ -69,7 +69,8 @@ const submit = () => {
                 <InventoryDeleteButton
                     resource="equipment"
                     :name="eqData.name"
-                    :url="equipments.destroy.url(eqData)" />
+                    :url="equipments.destroy.url(eqData)"
+                />
             </div>
         </form>
     </div>

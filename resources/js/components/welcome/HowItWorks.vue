@@ -8,7 +8,8 @@
             <ol class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
                 <li class="flex items-start gap-4">
                     <span
-                        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-200 text-lg font-bold">
+                        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-200 text-lg font-bold"
+                    >
                         1
                     </span>
                     <div>
@@ -21,7 +22,8 @@
 
                 <li class="flex items-start gap-4">
                     <span
-                        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-200 text-lg font-bold">
+                        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-200 text-lg font-bold"
+                    >
                         2
                     </span>
                     <div>
@@ -34,7 +36,8 @@
 
                 <li class="flex items-start gap-4">
                     <span
-                        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-200 text-lg font-bold">
+                        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-200 text-lg font-bold"
+                    >
                         3
                     </span>
                     <div>
@@ -47,7 +50,8 @@
 
                 <li class="flex items-start gap-4">
                     <span
-                        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-200 text-lg font-bold">
+                        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-200 text-lg font-bold"
+                    >
                         4
                     </span>
                     <div>
