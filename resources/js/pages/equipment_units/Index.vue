@@ -21,6 +21,7 @@ import InputNameFilter from '@/components/filters/InputNameFilter.vue';
 import DeleteAlert from '@/components/DeleteAlert.vue';
 import UnitAttributes from './UnitAttributes.vue';
 import { useEquipmentUnitActions } from '@/composables/useEquipmentUnitActions';
+import { usePermissions } from '@/composables/usePermissions';
 import equipmentUnitRoutes from '@/routes/equipment_units';
 import type { EquipmentUnit, Paginated } from '@/types';
 
@@ -56,9 +57,10 @@ const {
     name: props.name,
     status: props.status,
 });
-const { can, open, pendingDelete, confirmDelete, deleteUnit } =
+const { can, permissions } = usePermissions();
+const { open, pendingDelete, confirmDelete, deleteUnit } =
     useEquipmentUnitActions();
-const hasActions = () => can('view') || can('update') || can('delete');
+const hasActions = () => can(permissions.EquipmentUnitView) || can(permissions.EquipmentUnitUpdate) || can(permissions.EquipmentUnitDelete);
 </script>
 
 <template>
@@ -88,7 +90,7 @@ const hasActions = () => can('view') || can('update') || can('delete');
                     @clear="clearNameSearch"
                 />
             </div>
-            <Button v-if="can('create')" as-child
+            <Button v-if="can(permissions.EquipmentUnitCreate)" as-child
                 ><Link :href="equipmentUnitRoutes.create()"
                     >Create new Equipment Unit</Link
                 ></Button
@@ -135,7 +137,7 @@ const hasActions = () => can('view') || can('update') || can('delete');
                     <TableCell v-if="hasActions()">
                         <div class="flex items-center gap-2">
                             <Link
-                                v-if="can('update')"
+                                v-if="can(permissions.EquipmentUnitUpdate)"
                                 :href="equipmentUnitRoutes.edit(unit.id)"
                                 :aria-label="'Edit ' + unit.asset_tag"
                                 ><Pencil
@@ -143,7 +145,7 @@ const hasActions = () => can('view') || can('update') || can('delete');
                                     :size="20"
                             /></Link>
                             <Link
-                                v-if="can('view')"
+                                v-if="can(permissions.EquipmentUnitView)"
                                 :href="equipmentUnitRoutes.show(unit.id)"
                                 :aria-label="'View ' + unit.asset_tag"
                                 ><Eye
@@ -151,7 +153,7 @@ const hasActions = () => can('view') || can('update') || can('delete');
                                     :size="20"
                             /></Link>
                             <button
-                                v-if="can('delete')"
+                                v-if="can(permissions.EquipmentUnitDelete)"
                                 class="cursor-pointer text-red-500 hover:text-red-800"
                                 :aria-label="'Delete ' + unit.asset_tag"
                                 @click="confirmDelete(unit)"

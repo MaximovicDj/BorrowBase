@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Enum\PermissionEnum;
 use App\Models\EquipmentUnit;
 use App\Models\User;
 
@@ -12,7 +13,7 @@ class EquipmentUnitPolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->can('equipment_units.viewAny');
+        return $user->can(PermissionEnum::EquipmentUnitViewAny->value);
     }
 
     /**
@@ -20,7 +21,7 @@ class EquipmentUnitPolicy
      */
     public function view(User $user, EquipmentUnit $equipmentUnit): bool
     {
-        return $user->can('equipment_units.view');
+        return $user->can(PermissionEnum::EquipmentUnitView->value);
     }
 
     /**
@@ -28,7 +29,7 @@ class EquipmentUnitPolicy
      */
     public function create(User $user): bool
     {
-        return $user->can('equipment_units.create');
+        return $user->can(PermissionEnum::EquipmentUnitCreate->value);
     }
 
     /**
@@ -36,7 +37,7 @@ class EquipmentUnitPolicy
      */
     public function update(User $user, EquipmentUnit $equipmentUnit): bool
     {
-        return $user->can('equipment_units.update');
+        return $user->can(PermissionEnum::EquipmentUnitUpdate->value);
     }
 
     /**
@@ -44,6 +45,6 @@ class EquipmentUnitPolicy
      */
     public function delete(User $user, EquipmentUnit $equipmentUnit): bool
     {
-        return $user->can('equipment_units.delete');
+        return $user->can(PermissionEnum::EquipmentUnitDelete->value);
     }
 }

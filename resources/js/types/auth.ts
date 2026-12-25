@@ -13,6 +13,7 @@ export type Auth = {
     user: User | null;
     roles: string[];
     permissions: Permission[];
+    permissionNames: Readonly<Record<string, string>>;
 };
 
 export type Permission = {

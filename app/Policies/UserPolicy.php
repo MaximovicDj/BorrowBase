@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Enum\PermissionEnum;
 use App\Models\User;
 
 class UserPolicy
@@ -11,7 +12,7 @@ class UserPolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->can('users.viewAny');
+        return $user->can(PermissionEnum::UserViewAny->value);
     }
 
     /**
@@ -19,7 +20,7 @@ class UserPolicy
      */
     public function view(User $user, User $model): bool
     {
-        return $user->can('users.view');
+        return $user->can(PermissionEnum::UserView->value);
     }
 
     /**
@@ -27,7 +28,7 @@ class UserPolicy
      */
     public function update(User $user, User $model): bool
     {
-        return $user->can('users.update');
+        return $user->can(PermissionEnum::UserUpdate->value);
     }
 
     /**
@@ -35,11 +36,11 @@ class UserPolicy
      */
     public function delete(User $user, User $model): bool
     {
-        return $user->can('users.delete');
+        return $user->can(PermissionEnum::UserDelete->value);
     }
 
     public function toggleStatus(User $user, User $model): bool
     {
-        return $user->can('users.toggle-status');
+        return $user->can(PermissionEnum::UserToggleStatus->value);
     }
 }

@@ -2,53 +2,51 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\EquipmentRequest;
-use App\Http\Requests\UpdateEquipmentRequest;
+use App\Http\Requests\Equipment\IndexEquipmentRequest;
+use App\Http\Requests\Equipment\StoreEquipmentRequest;
+use App\Http\Requests\Equipment\UpdateEquipmentRequest;
 use App\Http\Resources\EquipmentResource;
 use App\Models\Category;
 use App\Models\Equipment;
 use App\Models\EquipmentUnit;
+use App\Services\EquipmentService;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
-use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
+use Inertia\Response;
 
 class EquipmentController extends Controller
 {
     use AuthorizesRequests;
 
+    public function __construct(private readonly EquipmentService $equipmentService) {}
+
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request)
+    public function index(IndexEquipmentRequest $request): Response
     {
-        $this->authorize('viewAny', Equipment::class);
-
         $query = Equipment::with('category')
-            ->latest()
-            ->searchByName($request->name)
-            ->searchByStatus($request->status)
-            ->searchByCategory($request->category);
-
-        $perPage = $request->perPage ?? 10;
+            ->latest()->orderByDesc('id')
+            ->searchByName($request->validated('name'))
+            ->searchByStatus($request->validated('status'))
+            ->searchByCategory($request->validated('category'));
 
         return Inertia::render('equipments/Index', [
-            'equipments' => EquipmentResource::collection($query->paginate($perPage)->withQueryString()),
+            'equipments' => EquipmentResource::collection($query->paginate($request->perPage())->withQueryString()),
             'categories' => $this->getCategories(),
-            'status' => $request->status,
-            'name' => $request->name,
-            'category' => $request->category,
-            'perPage' => $request->query('perPage'),
+            'status' => $request->validated('status'),
+            'name' => $request->validated('name'),
+            'category' => $request->validated('category'),
         ]);
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(): Response
     {
         $this->authorize('create', Equipment::class);
 
@@ -60,14 +58,9 @@ class EquipmentController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(EquipmentRequest $request)
+    public function store(StoreEquipmentRequest $request): RedirectResponse
     {
-        $this->authorize('create', Equipment::class);
-
-        Equipment::create([
-            ...$request->validated(),
-            'slug' => Str::slug($request->name),
-        ]);
+        $this->equipmentService->create($request->validated());
 
         $route = $request->create_another ? 'equipments.create' : 'equipments.index';
 
@@ -78,7 +71,7 @@ class EquipmentController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Equipment $equipment)
+    public function show(Equipment $equipment): Response
     {
         $this->authorize('view', $equipment);
 
@@ -90,7 +83,7 @@ class EquipmentController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Request $request, Equipment $equipment)
+    public function edit(Request $request, Equipment $equipment): Response
     {
         $this->authorize('update', $equipment);
 
@@ -108,10 +101,9 @@ class EquipmentController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateEquipmentRequest $request, Equipment $equipment)
+    public function update(UpdateEquipmentRequest $request, Equipment $equipment): RedirectResponse
     {
-        $this->authorize('update', $equipment);
-        $equipment->update($request->validated());
+        $this->equipmentService->update($equipment, $request->validated());
 
         return to_route('equipments.index')->with('success', 'Equipment updated successfully.');
     }
@@ -123,29 +115,20 @@ class EquipmentController extends Controller
     {
         $this->authorize('delete', $equipment);
 
-        DB::transaction(function () use ($equipment): void {
-            $equipment = Equipment::lockForUpdate()->findOrFail($equipment->id);
-            if ($equipment->equipmentUnits()->exists()) {
-                throw ValidationException::withMessages([
-                    'delete' => 'This equipment has linked units. Move or delete the units before deleting the equipment.',
-                ]);
-            }
-
-            $equipment->delete();
-        });
+        $this->equipmentService->delete($equipment);
 
         return to_route('equipments.index')
             ->with('success', 'Equipment deleted successfully.');
     }
 
-    public function toggleStatus(Equipment $equipment)
+    public function toggleStatus(Equipment $equipment): void
     {
         $this->authorize('toggleStatus', $equipment);
-        $equipment->status = ! $equipment->status;
-        $equipment->update();
+
+        $this->equipmentService->toggleStatus($equipment);
     }
 
-    private function getCategories()
+    private function getCategories(): Collection
     {
         return Category::select('id', 'name')
             ->where('status', 1)

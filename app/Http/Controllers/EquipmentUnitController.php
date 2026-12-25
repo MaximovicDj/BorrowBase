@@ -3,13 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Enum\EquipmentUnitStatus;
-use App\Http\Requests\EquipmentUnitRequest;
+use App\Http\Requests\EquipmentUnit\IndexEquipmentUnitRequest;
+use App\Http\Requests\EquipmentUnit\StoreEquipmentUnitRequest;
+use App\Http\Requests\EquipmentUnit\UpdateEquipmentUnitRequest;
 use App\Http\Resources\EquipmentUnitResource;
 use App\Models\Equipment;
 use App\Models\EquipmentUnit;
+use App\Services\EquipmentUnitService;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -17,18 +19,17 @@ class EquipmentUnitController extends Controller
 {
     use AuthorizesRequests;
 
-    public function index(Request $request): Response
-    {
-        $this->authorize('viewAny', EquipmentUnit::class);
+    public function __construct(private readonly EquipmentUnitService $equipmentUnitService) {}
 
+    public function index(IndexEquipmentUnitRequest $request): Response
+    {
         $name = trim($request->string('name')->toString());
         $status = $request->enum('status', EquipmentUnitStatus::class);
-        $perPage = $request->integer('perPage', 10);
         $units = EquipmentUnit::with('equipment:id,name')
             ->searchByIdentifier($name)
             ->searchByStatus($status)
             ->orderByDesc('id')
-            ->paginate(in_array($perPage, [5, 10, 15, 20], true) ? $perPage : 10)
+            ->paginate($request->perPage())
             ->withQueryString();
 
         return Inertia::render('equipment_units/Index', [
@@ -46,9 +47,9 @@ class EquipmentUnitController extends Controller
         return Inertia::render('equipment_units/Create', $this->formOptions());
     }
 
-    public function store(EquipmentUnitRequest $request): RedirectResponse
+    public function store(StoreEquipmentUnitRequest $request): RedirectResponse
     {
-        EquipmentUnit::create($request->validated());
+        $this->equipmentUnitService->create($request->validated());
 
         return to_route($request->boolean('create_another') ? 'equipment_units.create' : 'equipment_units.index')
             ->with('success', 'Equipment unit created successfully.');
@@ -73,9 +74,9 @@ class EquipmentUnitController extends Controller
         ]);
     }
 
-    public function update(EquipmentUnitRequest $request, EquipmentUnit $equipmentUnit): RedirectResponse
+    public function update(UpdateEquipmentUnitRequest $request, EquipmentUnit $equipmentUnit): RedirectResponse
     {
-        $equipmentUnit->update($request->validated());
+        $this->equipmentUnitService->update($equipmentUnit, $request->validated());
 
         return to_route('equipment_units.index')->with('success', 'Equipment unit updated successfully.');
     }
@@ -83,7 +84,8 @@ class EquipmentUnitController extends Controller
     public function destroy(EquipmentUnit $equipmentUnit): RedirectResponse
     {
         $this->authorize('delete', $equipmentUnit);
-        $equipmentUnit->delete();
+
+        $this->equipmentUnitService->delete($equipmentUnit);
 
         return to_route('equipment_units.index')->with('success', 'Equipment unit deleted successfully.');
     }

@@ -2,53 +2,51 @@
 
 namespace App\Http\Controllers;
 
-use App\Enum\RoleEnum;
-use App\Http\Requests\UpdateUserRequest;
+use App\Http\Requests\User\IndexUserRequest;
+use App\Http\Requests\User\UpdateUserRequest;
 use App\Http\Resources\RoleResource;
 use App\Http\Resources\UserResource;
 use App\Models\Role;
 use App\Models\User;
+use App\Services\UserService;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
+use Inertia\Response;
 
 class UserController extends Controller
 {
     use AuthorizesRequests;
 
+    public function __construct(private readonly UserService $userService) {}
+
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request)
+    public function index(IndexUserRequest $request): Response
     {
-        $this->authorize('viewAny', User::class);
-
         $roles = Role::query()
             ->select(['id', 'name'])
             ->get();
 
-        $query = User::with('roles')->latest()
-            ->searchByName($request->name)
-            ->searchByStatus($request->status)
-            ->searchByRole($request->roleSearch);
-
-        $perPage = $request->perPage ?? 5;
+        $query = User::with('roles')->latest()->orderByDesc('id')
+            ->searchByName($request->validated('name'))
+            ->searchByStatus($request->validated('status'))
+            ->searchByRole($request->validated('roleSearch'));
 
         return Inertia::render('users/Index', [
-            'users' => UserResource::collection($query->paginate($perPage)),
-            'status' => $request->status,
-            'name' => $request->name,
+            'users' => UserResource::collection($query->paginate($request->perPage())->withQueryString()),
+            'status' => $request->validated('status'),
+            'name' => $request->validated('name'),
             'roles' => $roles,
-            'role' => $request->roleSearch,
-            'perPage' => $request->query('perPage'),
+            'role' => $request->validated('roleSearch'),
         ]);
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(User $user)
+    public function show(User $user): Response
     {
         $this->authorize('view', $user);
 
@@ -60,7 +58,7 @@ class UserController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(User $user)
+    public function edit(User $user): Response
     {
         $this->authorize('update', $user);
 
@@ -73,14 +71,9 @@ class UserController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateUserRequest $request, User $user)
+    public function update(UpdateUserRequest $request, User $user): RedirectResponse
     {
-        $this->authorize('update', $user);
-
-        DB::transaction(function () use ($request, $user) {
-            $user->update($request->validated());
-            $user->syncRoles($request->role ?? []);
-        });
+        $this->userService->update($user, $request->validated());
 
         return to_route('users.index')
             ->with('success', 'User updated successfully');
@@ -89,20 +82,20 @@ class UserController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(User $user)
+    public function destroy(User $user): RedirectResponse
     {
         $this->authorize('delete', $user);
 
-        $user->delete();
+        $this->userService->delete($user);
+
         return to_route('users.index')
             ->with('success', 'User deleted successfully');
     }
 
-    public function toggleStatus(User $user)
+    public function toggleStatus(User $user): void
     {
         $this->authorize('toggleStatus', $user);
 
-        $user->status = ! $user->status;
-        $user->update();
+        $this->userService->toggleStatus($user);
     }
 }

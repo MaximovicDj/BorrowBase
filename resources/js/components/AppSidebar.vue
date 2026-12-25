@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { Link, usePage } from '@inertiajs/vue3';
+import { Link } from '@inertiajs/vue3';
 import {
     Boxes,
     LayoutGrid,
@@ -22,6 +22,7 @@ import {
     SidebarMenuItem,
     SidebarSeparator,
 } from '@/components/ui/sidebar';
+import { usePermissions } from '@/composables/usePermissions';
 import { dashboard } from '@/routes';
 import type { NavItem } from '@/types';
 import categories from '@/routes/categories';
@@ -30,14 +31,7 @@ import roles from '@/routes/roles';
 import equipments from '@/routes/equipments';
 import equipment_units from '@/routes/equipment_units';
 
-const page = usePage();
-
-const permissions = computed(
-    () =>
-        new Set(
-            page.props.auth.permissions.map((permission) => permission.name),
-        ),
-);
+const { can, permissions } = usePermissions();
 
 const dashboardItems: NavItem[] = [
     {
@@ -53,19 +47,19 @@ const inventoryItems = computed<NavItem[]>(() => [
         title: 'Categories',
         href: categories.index(),
         icon: SquareText,
-        show: permissions.value.has('categories.viewAny'),
+        show: can(permissions.CategoryViewAny),
     },
     {
         title: 'Equipment',
         href: equipments.index(),
         icon: Package,
-        show: permissions.value.has('equipment.viewAny'),
+        show: can(permissions.EquipmentViewAny),
     },
     {
         title: 'Equipment Units',
         href: equipment_units.index(),
         icon: Boxes,
-        show: permissions.value.has('equipment_units.viewAny'),
+        show: can(permissions.EquipmentUnitViewAny),
     },
 ]);
 
@@ -74,13 +68,13 @@ const administrationItems = computed<NavItem[]>(() => [
         title: 'Users',
         href: users.index(),
         icon: Users,
-        show: permissions.value.has('users.viewAny'),
+        show: can(permissions.UserViewAny),
     },
     {
         title: 'Roles',
         href: roles.index(),
         icon: UserShield,
-        show: permissions.value.has('roles.viewAny'),
+        show: can(permissions.RoleViewAny),
     },
 ]);
 </script>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {Head, Link} from '@inertiajs/vue3';
+import type { Paginated, User } from '@/types';
 import users from '@/routes/users';
 import {computed} from "vue";
 import {Eye, Pencil, RefreshCw} from "@lucide/vue";
@@ -34,14 +35,21 @@ defineOptions({
     },
 });
 
-const props = defineProps({
-    users: Object,
-    status: String,
-    role: String,
-    name: String,
-    roles: Object,
-    perPage: String
-})
+type RoleOption = { id: number; name: string };
+type UserRow = Pick<User, 'id' | 'name' | 'email'> & {
+    status: boolean;
+    joined: string | null;
+    roles: RoleOption[];
+    modelName: string;
+};
+
+const props = defineProps<{
+    users: Paginated<UserRow>;
+    status: string | null;
+    role: string | null;
+    name: string | null;
+    roles: RoleOption[];
+}>();
 
 const allUsers = computed(() => props.users.data);
 const meta = computed(() => props.users.meta)
@@ -57,11 +65,11 @@ const {
     clearNameSearch,
     changePage
 } = useGlobalFilters({
-    name: props.name,
-    status: props.status,
-    role: props.role,
+    name: props.name ?? '',
+    status: props.status ?? '',
+    role: props.role ?? '',
     routePath: users,
-    perPage: Number(props.perPage)
+    perPage: meta.value.per_page
 });
 
 const { toggleStatus } = useModelActions(users)

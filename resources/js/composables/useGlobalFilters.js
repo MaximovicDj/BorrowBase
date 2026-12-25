@@ -1,99 +1,45 @@
-import {ref, watch} from "vue";
-import debounce from "lodash.debounce";
-import {router} from "@inertiajs/vue3";
+import { router } from '@inertiajs/vue3';
+import debounce from 'lodash.debounce';
+import { onUnmounted, ref, watch } from 'vue';
 
 export function useGlobalFilters({
     name = '',
-    status = 'all',
+    status = '',
     role = '',
     category = ref(),
-    perPage = 5,
+    perPage = 0,
     routePath,
-    hasStatusFilter = true,
-})
-{
+}) {
     const nameSearch = ref(name ?? '');
     const statusSearch = ref(status ?? '');
-    const roleSearch = ref(role ?? '')
-    const perPageNum = ref(perPage ?? 5)
-    const fullRoute = routePath.index.url();
+    const roleSearch = ref(role ?? '');
+    const perPageNum = ref(perPage);
+    const url = routePath.index.url();
 
-    watch(nameSearch, debounce(newNameSearch => {
-        routerGet(fullRoute, {
-            name: newNameSearch,
-            ...(hasStatusFilter && statusSearch.value ? { status: statusSearch.value } : {} ),
-            ...(roleSearch.value ? { roleSearch: roleSearch.value } : {} ),
-            ...(category.value ? { category: category.value.id } : {} ),
-            ...(perPageNum.value ? { perPage: perPageNum.value } : {} ),
-        })
-    }, 400))
-
-    watch(statusSearch, (newStatusSearch => {
-        routerGet(fullRoute, {
-            status: newStatusSearch,
-            ...(nameSearch.value ? { name: nameSearch.value }: {} ),
-            ...(roleSearch.value ? { roleSearch: roleSearch.value } : {} ),
-            ...(category.value ? { category: category.value.id } : {} ),
-            ...(perPageNum.value ? { perPage: perPageNum.value } : {} ),
-        })
-    }))
-
-    watch(roleSearch, (newRoleSearch => {
-        routerGet(fullRoute, {
-            roleSearch: newRoleSearch,
-            ...(nameSearch.value ? { name: nameSearch.value} : {} ),
-            ...(statusSearch.value ? { status: statusSearch.value } : {} ),
-        })
-    }))
-
-    const searchByCategory = (value) => {
-        routerGet(fullRoute, {
-            category: value.id,
-            ...(nameSearch.value ? { name: nameSearch.value } : {} ),
-            ...(statusSearch.value ? { status: statusSearch.value } : {} )
-        })
+    function visit(overrides = {}) {
+        searchByName.cancel();
+        router.get(url, {
+            ...(nameSearch.value && { name: nameSearch.value }),
+            ...(statusSearch.value && { status: statusSearch.value }),
+            ...(roleSearch.value && { roleSearch: roleSearch.value }),
+            ...(category.value && { category: category.value.id }),
+            ...(perPageNum.value && { perPage: perPageNum.value }),
+            ...overrides,
+        }, { preserveState: true, preserveScroll: true, replace: true });
     }
 
-    const changePage = (page) => {
-        routerGet(fullRoute, {
-            page: page,
-            ...(statusSearch.value ? { status: statusSearch.value } : {} ),
-            ...(nameSearch.value ? { name: nameSearch.value } : {} ),
-            ...(roleSearch.value ? { roleSearch: roleSearch.value } : {} ),
-            ...(category.value ? { category: category.value.id } : {} ),
-            ...(perPageNum.value ? { perPage: perPageNum.value } : {} ),
-        })
-    }
+    const searchByName = debounce(() => visit(), 400);
+    watch(nameSearch, searchByName);
+    watch([statusSearch, roleSearch], () => visit());
+    onUnmounted(() => searchByName.cancel());
 
-    const changePerPage = (value) => {
-        routerGet(fullRoute, {
-            perPage: value,
-            ...(statusSearch.value ? { status: statusSearch.value } : {} ),
-            ...(nameSearch.value ? { name: nameSearch.value } : {} ),
-            ...(roleSearch.value ? { roleSearch: roleSearch.value } : {} ),
-            ...(category.value ? { category: category.value.id } : {} )
-        })
-    }
-
-    const clearAllSearch = () => {
-        const params = perPageNum.value ? { perPage: perPageNum.value } : {};
-        router.get(fullRoute, params, {
+    function clearAllSearch() {
+        searchByName.cancel();
+        router.get(url, perPageNum.value ? { perPage: perPageNum.value } : {}, {
             preserveState: false,
             preserveScroll: true,
             replace: true,
         });
-    };
-
-    const clearNameSearch = () => {
-        nameSearch.value = ''
-    }
-
-    const routerGet = (path, data = {}) => {
-        router.get(path, data, {
-            preserveState: true,
-            preserveScroll: true,
-            replace: true
-        })
     }
 
     return {
@@ -102,9 +48,9 @@ export function useGlobalFilters({
         roleSearch,
         perPageNum,
         clearAllSearch,
-        clearNameSearch,
-        changePage,
-        searchByCategory,
-        changePerPage
-    }
+        clearNameSearch: () => { nameSearch.value = ''; },
+        changePage: (page) => visit({ page }),
+        searchByCategory: (value) => visit({ category: value?.id }),
+        changePerPage: (value) => visit({ perPage: value }),
+    };
 }

@@ -2,21 +2,30 @@
 
 namespace App\Models;
 
-use App\Concerns\GlobalSearches;
+use App\Concerns\SearchesByCategory;
+use App\Concerns\SearchesByName;
+use App\Concerns\SearchesByStatus;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
+#[Fillable(['category_id', 'name', 'slug', 'description', 'image', 'status'])]
 class Equipment extends Model
 {
-    use GlobalSearches;
+    use SearchesByCategory, SearchesByName, SearchesByStatus;
 
-    protected $fillable = ['id', 'category_id', 'name', 'slug', 'description', 'image', 'status'];
+    protected function casts(): array
+    {
+        return ['status' => 'boolean'];
+    }
 
-    public function category()
+    public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
 
-    public function equipmentUnits()
+    public function equipmentUnits(): HasMany
     {
         return $this->hasMany(EquipmentUnit::class);
     }

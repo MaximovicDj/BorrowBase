@@ -18,8 +18,8 @@ class UserResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'email' => $this->email,
-            'joined' => $this->created_at->diffForHumans(),
-            'status' => $this->status ? true : false,
+            'joined' => $this->created_at?->diffForHumans(),
+            'status' => $this->status,
             'roles' => RoleResource::collection($this->whenLoaded('roles')),
             'modelName' => 'User',
         ];

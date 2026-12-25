@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
-use App\Concerns\GlobalSearches;
+use App\Concerns\SearchesByName;
+use App\Concerns\SearchesByRole;
+use App\Concerns\SearchesByStatus;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -31,7 +33,9 @@ use Spatie\Permission\Traits\HasRoles;
 class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
-    use GlobalSearches, HasFactory, HasRoles, Notifiable;
+    use HasFactory;
+
+    use HasRoles, Notifiable, SearchesByName, SearchesByRole, SearchesByStatus;
 
     /**
      * Get the attributes that should be cast.

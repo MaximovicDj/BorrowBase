@@ -2,9 +2,9 @@
 
 namespace App\Policies;
 
+use App\Enum\PermissionEnum;
 use App\Models\Equipment;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
 
 class EquipmentPolicy
 {
@@ -13,7 +13,7 @@ class EquipmentPolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->can('equipment.viewAny');
+        return $user->can(PermissionEnum::EquipmentViewAny->value);
     }
 
     /**
@@ -21,7 +21,7 @@ class EquipmentPolicy
      */
     public function view(User $user, Equipment $equipment): bool
     {
-        return $user->can('equipment.view');
+        return $user->can(PermissionEnum::EquipmentView->value);
     }
 
     /**
@@ -29,7 +29,7 @@ class EquipmentPolicy
      */
     public function create(User $user): bool
     {
-        return $user->can('equipment.create');
+        return $user->can(PermissionEnum::EquipmentCreate->value);
     }
 
     /**
@@ -37,7 +37,7 @@ class EquipmentPolicy
      */
     public function update(User $user, Equipment $equipment): bool
     {
-        return $user->can('equipment.update');
+        return $user->can(PermissionEnum::EquipmentUpdate->value);
     }
 
     /**
@@ -45,11 +45,11 @@ class EquipmentPolicy
      */
     public function delete(User $user, Equipment $equipment): bool
     {
-        return $user->can('equipment.delete');
+        return $user->can(PermissionEnum::EquipmentDelete->value);
     }
 
     public function toggleStatus(User $user, Equipment $equipment): bool
     {
-        $user->can('equipment.toggleStatus');
+        return $user->can(PermissionEnum::EquipmentToggleStatus->value);
     }
 }

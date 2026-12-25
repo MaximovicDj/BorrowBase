@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { router, usePage } from '@inertiajs/vue3';
+import { router } from '@inertiajs/vue3';
 import { Trash2 } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { toast } from 'vue-sonner';
 import DeleteAlert from '@/components/DeleteAlert.vue';
 import { Button } from '@/components/ui/button';
+import { usePermissions } from '@/composables/usePermissions';
 
 const props = defineProps<{
     resource: 'categories' | 'equipment';
@@ -13,10 +14,12 @@ const props = defineProps<{
     iconOnly?: boolean;
 }>();
 
-const page = usePage();
+const { can, permissions } = usePermissions();
 const canDelete = computed(() =>
-    page.props.auth.permissions.some(
-        ({ name }) => name === props.resource + '.delete',
+    can(
+        props.resource === 'categories'
+            ? permissions.CategoryDelete
+            : permissions.EquipmentDelete,
     ),
 );
 const label = computed(() =>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { usePage } from '@inertiajs/vue3';
 import {
     Select,
     SelectContent,
@@ -8,6 +9,7 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 
+const page = usePage();
 const emit = defineEmits(['changePerPage']);
 
 const perPageNum = defineModel<number>('perPageNum', { required: true });
@@ -24,7 +26,7 @@ const perPageNum = defineModel<number>('perPageNum', { required: true });
         <SelectContent>
             <SelectGroup>
                 <SelectItem
-                    v-for="row in [5, 10, 15, 20]"
+                    v-for="row in page.props.perPageOptions"
                     :key="row"
                     :value="row"
                 >

@@ -3,7 +3,7 @@ import { Head, Link } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { useEquipmentUnitActions } from '@/composables/useEquipmentUnitActions';
+import { usePermissions } from '@/composables/usePermissions';
 import routes from '@/routes/equipment_units';
 import type { EquipmentUnit } from '@/types';
 import UnitAttributes from './UnitAttributes.vue';
@@ -18,7 +18,7 @@ defineOptions({
 });
 const props = defineProps<{ equipmentUnit: { data: EquipmentUnit } }>();
 const unit = computed(() => props.equipmentUnit.data);
-const { can } = useEquipmentUnitActions();
+const { can, permissions } = usePermissions();
 </script>
 <template>
     <div class="mt-5 w-full max-w-3xl px-4 sm:px-6 lg:px-8">
@@ -62,7 +62,7 @@ const { can } = useEquipmentUnitActions();
             </div>
         </div>
         <div class="mt-5 flex flex-wrap gap-3">
-            <Button v-if="can('update')" as-child
+            <Button v-if="can(permissions.EquipmentUnitUpdate)" as-child
                 ><Link :href="routes.edit(unit.id)">Edit</Link></Button
             >
             <Button variant="outline" as-child
