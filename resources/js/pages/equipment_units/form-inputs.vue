@@ -57,18 +57,20 @@ function submit(another = false) {
             <Label for="equipment">Equipment</Label>
             <Select v-model="form.equipment_id">
                 <SelectTrigger id="equipment" class="w-full">
-                    <SelectValue placeholder="Select equipment..."/>
+                    <SelectValue placeholder="Select equipment..." />
                 </SelectTrigger>
                 <SelectContent>
                     <SelectItem
                         v-for="equipment in equipments"
                         :key="equipment.id"
-                        :value="equipment.id"
-                        >{{ equipment.name }}</SelectItem>
+                        :value="equipment.id">
+                        {{ equipment.name }}
+                    </SelectItem>
                 </SelectContent>
             </Select>
             <InputError :message="form.errors.equipment_id" />
         </div>
+
         <div class="grid gap-4 sm:grid-cols-2">
             <div class="space-y-2">
                 <Label for="asset_tag">Asset Tag</Label>
@@ -80,6 +82,7 @@ function submit(another = false) {
                 />
                 <InputError :message="form.errors.asset_tag" />
             </div>
+
             <div class="space-y-2">
                 <Label for="serial_number">Serial Number</Label>
                 <Input
@@ -91,24 +94,26 @@ function submit(another = false) {
                 <InputError :message="form.errors.serial_number" />
             </div>
         </div>
+
         <div class="space-y-2">
             <Label for="status">Status</Label>
             <Select v-model="form.status">
-                <SelectTrigger id="status" class="w-full capitalize"
-                    ><SelectValue
-                /></SelectTrigger>
-                <SelectContent
-                    ><SelectItem
+                <SelectTrigger id="status" class="w-full capitalize">
+                    <SelectValue/>
+                </SelectTrigger>
+                <SelectContent>
+                    <SelectItem
                         v-for="status in statuses"
                         :key="status"
                         :value="status"
-                        class="capitalize"
-                        >{{ status }}</SelectItem
-                    ></SelectContent
-                >
+                        class="capitalize">
+                        {{ status }}
+                    </SelectItem>
+                </SelectContent>
             </Select>
             <InputError :message="form.errors.status" />
         </div>
+
         <div class="space-y-2">
             <Label for="attributes">Attributes (JSON)</Label>
             <Textarea
@@ -121,6 +126,7 @@ function submit(another = false) {
             />
             <InputError :message="form.errors.attributes" />
         </div>
+
         <div class="space-y-2">
             <Label for="condition_notes">Condition Notes</Label>
             <Textarea
@@ -130,30 +136,32 @@ function submit(another = false) {
             />
             <InputError :message="form.errors.condition_notes" />
         </div>
+
         <div class="flex flex-wrap gap-3">
-            <Button type="submit" :disabled="form.processing">{{
-                unit ? 'Save' : 'Create'
-            }}</Button>
+            <Button type="submit" :disabled="form.processing">
+                {{ unit ? 'Save' : 'Create' }}
+            </Button>
             <Button
                 v-if="!unit"
                 type="button"
                 variant="secondary"
                 :disabled="form.processing"
-                @click="submit(true)"
-                >Create Another One</Button
-            >
-            <Button as-child variant="outline"
-                ><Link :href="routes.index()">Back to the List</Link></Button
-            >
+                @click="submit(true)">
+                Create Another One
+            </Button>
+            <Button as-child variant="outline">
+                <Link :href="routes.index()">Back to the List</Link>
+            </Button>
             <Button
                 v-if="unit && can(permissions.EquipmentUnitDelete)"
                 type="button"
                 variant="destructive"
                 :disabled="form.processing"
-                @click="confirmDelete(unit)"
-                >Delete</Button
-            >
+                @click="confirmDelete(unit)">
+                Delete
+            </Button>
         </div>
+
         <DeleteAlert
             v-if="unit"
             v-model:open="open"

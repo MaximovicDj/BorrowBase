@@ -23,6 +23,7 @@ const { can, permissions } = usePermissions();
 <template>
     <div class="mt-5 w-full max-w-3xl px-4 sm:px-6 lg:px-8">
         <Head :title="unit.asset_tag" />
+
         <div class="space-y-5 rounded-lg border bg-card p-6 shadow-sm">
             <dl class="grid gap-4 sm:grid-cols-2">
                 <div>
@@ -31,22 +32,25 @@ const { can, permissions } = usePermissions();
                         {{ unit.asset_tag }}
                     </dd>
                 </div>
+
                 <div>
                     <dt class="text-sm text-muted-foreground">Equipment</dt>
                     <dd class="mt-1 font-medium">{{ unit.equipment_name }}</dd>
                 </div>
+
                 <div>
                     <dt class="text-sm text-muted-foreground">Serial Number</dt>
                     <dd class="mt-1 font-medium wrap-anywhere">
                         {{ unit.serial_number ?? '—' }}
                     </dd>
                 </div>
+
                 <div>
                     <dt class="text-sm text-muted-foreground">Status</dt>
                     <dd class="mt-1">
-                        <Badge variant="secondary" class="capitalize">{{
-                            unit.status
-                        }}</Badge>
+                        <Badge variant="secondary" class="capitalize">
+                            {{ unit.status }}
+                        </Badge>
                     </dd>
                 </div>
             </dl>
@@ -54,6 +58,7 @@ const { can, permissions } = usePermissions();
                 <p class="mb-2 text-sm text-muted-foreground">Attributes</p>
                 <UnitAttributes :attributes="unit.attributes" />
             </div>
+
             <div class="border-t pt-4">
                 <p class="text-sm text-muted-foreground">Condition Notes</p>
                 <p class="mt-1 wrap-anywhere whitespace-pre-wrap">
@@ -61,13 +66,14 @@ const { can, permissions } = usePermissions();
                 </p>
             </div>
         </div>
+
         <div class="mt-5 flex flex-wrap gap-3">
-            <Button v-if="can(permissions.EquipmentUnitUpdate)" as-child
-                ><Link :href="routes.edit(unit.id)">Edit</Link></Button
-            >
-            <Button variant="outline" as-child
-                ><Link :href="routes.index()">Back to the List</Link></Button
-            >
+            <Button v-if="can(permissions.EquipmentUnitUpdate)" as-child>
+                <Link :href="routes.edit(unit.id)">Edit</Link>
+            </Button>
+            <Button variant="outline" as-child>
+                <Link :href="routes.index()">Back to the List</Link>
+            </Button>
         </div>
     </div>
 </template>

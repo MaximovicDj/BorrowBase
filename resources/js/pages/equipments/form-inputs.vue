@@ -60,14 +60,12 @@ const props = defineProps<{
             <Label for="categories" class="mb-3">Category:</Label>
             <Combobox
                 v-model="form.category_id"
-                @update:model-value="form.clearErrors('category_id')"
-            >
+                @update:model-value="form.clearErrors('category_id')">
                 <ComboboxAnchor as-child>
                     <ComboboxTrigger as-child>
                         <Button
                             variant="outline"
-                            class="w-[300px] justify-between"
-                        >
+                            class="w-[300px] justify-between">
                             {{
                                 props.categories.find(
                                     (category) =>
@@ -95,11 +93,10 @@ const props = defineProps<{
                         <ComboboxItem
                             v-for="category in props.categories"
                             :key="category.id"
-                            :value="String(category.id)"
-                        >
+                            :value="String(category.id)">
                             {{ category.name }}
                             <ComboboxItemIndicator>
-                                <CheckIcon />
+                                <CheckIcon/>
                             </ComboboxItemIndicator>
                         </ComboboxItem>
                     </ComboboxGroup>

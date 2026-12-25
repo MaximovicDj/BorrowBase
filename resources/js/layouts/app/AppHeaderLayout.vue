@@ -18,8 +18,8 @@ withDefaults(defineProps<Props>(), {
     <AppShell variant="header">
         <AppHeader :breadcrumbs="breadcrumbs" />
         <AppContent variant="header">
-            <slot />
+            <slot/>
         </AppContent>
-        <Toaster />
+        <Toaster/>
     </AppShell>
 </template>

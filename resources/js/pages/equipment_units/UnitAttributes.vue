@@ -7,13 +7,11 @@ defineProps<{ attributes: EquipmentUnit['attributes'] }>();
     <div>
         <dl
             v-if="attributes && Object.keys(attributes).length"
-            class="flex flex-wrap gap-x-4 gap-y-1 text-sm"
-        >
+            class="flex flex-wrap gap-x-4 gap-y-1 text-sm">
             <div
                 v-for="(value, key) in attributes"
                 :key="key"
-                class="min-w-0 wrap-anywhere"
-            >
+                class="min-w-0 wrap-anywhere">
                 <dt class="inline font-medium capitalize">
                     {{ key === 'ram' ? 'RAM' : key.replace(/_/g, ' ') }}:
                 </dt>

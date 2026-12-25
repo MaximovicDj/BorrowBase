@@ -31,10 +31,14 @@ const cat = props.category.data;
                     <p class="text-sm text-muted-foreground">Name</p>
                     <p class="mt-1 font-medium">{{ cat.name }}</p>
                 </div>
+
                 <div>
                     <p class="text-sm text-muted-foreground">Status</p>
-                    <p class="mt-1 font-medium">{{ cat.status ? 'Active' : 'Inactive' }}</p>
+                    <p class="mt-1 font-medium">
+                        {{ cat.status ? 'Active' : 'Inactive' }}
+                    </p>
                 </div>
+
                 <div>
                     <p class="text-sm text-muted-foreground">Created</p>
                     <p class="mt-1 font-medium">{{ cat.created }}</p>
@@ -43,7 +47,9 @@ const cat = props.category.data;
 
             <div class="border-t pt-4">
                 <p class="text-sm text-muted-foreground">Description</p>
-                <p class="mt-1">{{ cat.description || 'No description provided.' }}</p>
+                <p class="mt-1">
+                    {{ cat.description || 'No description provided.' }}
+                </p>
             </div>
         </div>
 

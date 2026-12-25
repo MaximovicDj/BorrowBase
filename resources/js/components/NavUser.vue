@@ -29,8 +29,7 @@ const { isMobile, state } = useSidebar();
                     <SidebarMenuButton
                         size="lg"
                         class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
-                        data-test="sidebar-menu-button"
-                    >
+                        data-test="sidebar-menu-button">
                         <UserInfo :user="user" />
                         <ChevronsUpDown class="ml-auto size-4" />
                     </SidebarMenuButton>
@@ -45,8 +44,7 @@ const { isMobile, state } = useSidebar();
                               : 'bottom'
                     "
                     align="end"
-                    :side-offset="4"
-                >
+                    :side-offset="4">
                     <UserMenuContent :user="user" />
                 </DropdownMenuContent>
             </DropdownMenu>

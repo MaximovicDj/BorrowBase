@@ -42,12 +42,9 @@ const submitForm = () => {
     <Head title="Create Category" />
 
     <div class="w-[50%] mt-5 pl-15 pr-15">
-
         <form @submit.prevent="submitForm">
             <FormInputs :form="form" />
             <Buttons :form="form" />
         </form>
-
     </div>
-
 </template>

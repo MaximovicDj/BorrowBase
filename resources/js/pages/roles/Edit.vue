@@ -76,14 +76,10 @@ const deleteRole = () => {
     <Head title="Update Role" />
 
     <div class="w-[50%] mt-5 pl-15 pr-15">
-
         <form @submit.prevent="submit">
             <FormInputs :form="form" />
 
-            <CheckAllPermissions
-                :props="props"
-                :form="form"
-            />
+            <CheckAllPermissions :props="props" :form="form" />
 
             <ListPermissions
                 :permission-groups="permissionGroups"
@@ -96,5 +92,4 @@ const deleteRole = () => {
     </div>
 
     <DeleteAlert v-model:open="open" @delete="deleteRole()" table="role" />
-
 </template>

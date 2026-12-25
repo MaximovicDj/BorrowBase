@@ -11,7 +11,7 @@ defineProps({
 
 <template>
     <div>
-        <Label for="name">Role Name: </Label>
+        <Label for="name">Role Name:</Label>
         <Input
             v-model="form.name"
             @input="form.clearErrors('name')"

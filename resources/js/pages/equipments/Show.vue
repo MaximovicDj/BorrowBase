@@ -30,18 +30,21 @@ const equipment = props.equipment.data;
                     <p class="text-sm text-muted-foreground">Name</p>
                     <p class="mt-1 font-medium">{{ equipment.name }}</p>
                 </div>
+
                 <div>
                     <p class="text-sm text-muted-foreground">Category</p>
                     <p class="mt-1 font-medium">
                         {{ equipment.category?.name ?? 'No category' }}
                     </p>
                 </div>
+
                 <div>
                     <p class="text-sm text-muted-foreground">Status</p>
                     <p class="mt-1 font-medium">
                         {{ equipment.status ? 'Active' : 'Inactive' }}
                     </p>
                 </div>
+
                 <div>
                     <p class="text-sm text-muted-foreground">Created</p>
                     <p class="mt-1 font-medium">{{ equipment.created }}</p>

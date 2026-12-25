@@ -13,7 +13,6 @@ defineProps({
 </script>
 
 <template>
-
     <div>
         <Label for="name">Name</Label>
         <Input

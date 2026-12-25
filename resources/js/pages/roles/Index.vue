@@ -48,7 +48,6 @@ const {
     <Head title="Roles" />
 
     <div class="flex items-center justify-end mt-5 pl-15 pr-15 gap-3">
-
         <div class="relative w-full max-w-sm">
             <InputNameFilter v-model:name-search="nameSearch" />
 
@@ -57,12 +56,13 @@ const {
                 :nameSearch="nameSearch"
             />
         </div>
-        <Button as-child >
+        <Button as-child>
             <Link :href="roles.create.url()">Create New Role</Link>
         </Button>
     </div>
 
-    <div class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-15 pt-10">
+    <div
+        class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-15 pt-10">
         <Table class="border rounded-lg">
             <TableHeader>
                 <TableRow>
@@ -76,25 +76,30 @@ const {
                 <TableRow v-for="role in allRoles" :key="role.id">
                     <TableCell>{{ role.name }}</TableCell>
                     <TableCell>{{ role.created }}</TableCell>
-                    <TableCell class="whitespace-normal break-words max-w-[700px]">
+                    <TableCell
+                        class="whitespace-normal break-words max-w-[700px]">
                         <div class="flex flex-wrap gap-1">
                             <Badge
                                 v-for="permission in role.permissions"
                                 :key="permission.id"
-                                class="bg-green-500 text-white"
-                            >
+                                class="bg-green-500 text-white">
                                 {{ permission.name }}
                             </Badge>
                         </div>
-
                     </TableCell>
                     <TableCell>
                         <div class="flex items-center gap-2">
                             <Link :href="roles.edit.url(role)">
-                                <Pencil class="shrink-0 text-blue-500 hover:text-blue-800" :size="20" />
+                                <Pencil
+                                    class="shrink-0 text-blue-500 hover:text-blue-800"
+                                    :size="20"
+                                />
                             </Link>
                             <Link :href="roles.show.url(role)">
-                                <Eye class="shrink-0 cursor-pointer text-slate-600 hover:text-slate-800" :size="20" />
+                                <Eye
+                                    class="shrink-0 cursor-pointer text-slate-600 hover:text-slate-800"
+                                    :size="20"
+                                />
                             </Link>
                         </div>
                     </TableCell>

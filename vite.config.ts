@@ -66,6 +66,15 @@ export default defineConfig({
         semi: true,
         singleAttributePerLine: false,
         htmlWhitespaceSensitivity: 'css',
+        overrides: [
+            {
+                files: ['**/*.vue'],
+                options: {
+                    bracketSameLine: true,
+                    htmlWhitespaceSensitivity: 'ignore',
+                },
+            },
+        ],
         ignorePatterns: [
             '.github/**',
             'composer.json',

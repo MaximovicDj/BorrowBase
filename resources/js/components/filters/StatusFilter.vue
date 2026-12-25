@@ -21,12 +21,11 @@ const { statuses = ['active', 'inactive'] } = defineProps<{
         </SelectTrigger>
         <SelectContent>
             <SelectGroup>
-                <SelectItem value="all"> All </SelectItem>
+                <SelectItem value="all">All</SelectItem>
                 <SelectItem
                     v-for="status in statuses"
                     :key="status"
-                    :value="status"
-                >
+                    :value="status">
                     {{ status.charAt(0).toUpperCase() + status.slice(1) }}
                 </SelectItem>
             </SelectGroup>

@@ -76,14 +76,9 @@ const { toggleStatus } = useModelActions(equipments)
     <Head title="Equipments" />
 
     <div class="flex items-center justify-end mt-5 pl-15 pr-15 gap-3">
-        <RefreshCw
-            @click="clearAllSearch"
-            class="cursor-pointer"
-        />
+        <RefreshCw @click="clearAllSearch" class="cursor-pointer" />
 
-        <StatusFilter
-            v-model:status-search="statusSearch"
-        />
+        <StatusFilter v-model:status-search="statusSearch" />
 
         <CategoryFilter
             :categories="categories"
@@ -92,9 +87,7 @@ const { toggleStatus } = useModelActions(equipments)
         />
 
         <div class="relative w-full max-w-sm">
-            <InputNameFilter
-                v-model:name-search="nameSearch"
-            />
+            <InputNameFilter v-model:name-search="nameSearch" />
 
             <ClearNameSearch
                 @clear="clearNameSearch"
@@ -107,7 +100,8 @@ const { toggleStatus } = useModelActions(equipments)
         </Button>
     </div>
 
-    <div class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-15 pt-10">
+    <div
+        class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-15 pt-10">
         <Table class="border rounded-lg">
             <TableHeader>
                 <TableRow>
@@ -119,12 +113,12 @@ const { toggleStatus } = useModelActions(equipments)
                 </TableRow>
             </TableHeader>
             <TableBody>
-                <TableRow
-                    v-for="equipment in eqData"
-                    :key="equipment.id"
-                >
+                <TableRow v-for="equipment in eqData" :key="equipment.id">
                     <TableCell>{{ equipment.name }}</TableCell>
-                    <TableCell class="whitespace-normal break-words max-w-[400px]">{{ equipment.description }}</TableCell>
+                    <TableCell
+                        class="whitespace-normal break-words max-w-[400px]">
+                        {{ equipment.description }}
+                    </TableCell>
                     <TableCell>{{ equipment.category?.name ?? '—' }}</TableCell>
                     <TableCell>
                         <StatusIcons :status="equipment.status" />
@@ -132,16 +126,27 @@ const { toggleStatus } = useModelActions(equipments)
                     <TableCell>
                         <div class="flex items-center gap-2">
                             <Link :href="equipments.edit.url(equipment)">
-                                <Pencil class="shrink-0 text-blue-500 hover:text-blue-800" :size="20" />
+                                <Pencil
+                                    class="shrink-0 text-blue-500 hover:text-blue-800"
+                                    :size="20"
+                                />
                             </Link>
                             <ToggleIcons
                                 @toggle-status="toggleStatus(equipment)"
                                 :status="equipment.status"
                             />
                             <Link :href="equipments.show.url(equipment)">
-                                <Eye class="shrink-0 cursor-pointer text-slate-600 hover:text-slate-800" :size="20" />
+                                <Eye
+                                    class="shrink-0 cursor-pointer text-slate-600 hover:text-slate-800"
+                                    :size="20"
+                                />
                             </Link>
-                            <InventoryDeleteButton icon-only resource="equipment" :name="equipment.name" :url="equipments.destroy.url(equipment)" />
+                            <InventoryDeleteButton
+                                icon-only
+                                resource="equipment"
+                                :name="equipment.name"
+                                :url="equipments.destroy.url(equipment)"
+                            />
                         </div>
                     </TableCell>
                 </TableRow>
@@ -149,16 +154,12 @@ const { toggleStatus } = useModelActions(equipments)
         </Table>
 
         <div class="mt-10 flex flex-col items-center gap-3">
-            <Pagination
-                :meta="meta"
-                @change-page="changePage"
-            />
+            <Pagination :meta="meta" @change-page="changePage" />
 
             <PerPageSelect
                 v-model:perPageNum="perPageNum"
                 @changePerPage="changePerPage"
             />
         </div>
-
     </div>
 </template>

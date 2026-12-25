@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
-use App\Concerns\SearchesByName;
-use App\Concerns\SearchesByRole;
-use App\Concerns\SearchesByStatus;
+use App\Concerns\Search\SearchesByName;
+use App\Concerns\Search\SearchesByRole;
+use App\Concerns\Search\SearchesByStatus;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;

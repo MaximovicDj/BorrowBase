@@ -24,10 +24,11 @@ defineProps({
         </SelectTrigger>
         <SelectContent>
             <SelectGroup>
-                <SelectItem value="all">
-                    All
-                </SelectItem>
-                <SelectItem v-for="role in roles" :value="role.name" :key="role.id">
+                <SelectItem value="all">All</SelectItem>
+                <SelectItem
+                    v-for="role in roles"
+                    :value="role.name"
+                    :key="role.id">
                     {{ role.name }}
                 </SelectItem>
             </SelectGroup>

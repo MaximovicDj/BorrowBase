@@ -30,8 +30,7 @@ defineProps<{
 
     <div
         v-if="status"
-        class="mb-4 text-center text-sm font-medium text-green-600"
-    >
+        class="mb-4 text-center text-sm font-medium text-green-600">
         {{ status }}
     </div>
 
@@ -39,8 +38,7 @@ defineProps<{
         v-bind="store.form()"
         :reset-on-success="['password']"
         v-slot="{ errors, processing }"
-        class="flex flex-col gap-6"
-    >
+        class="flex flex-col gap-6">
         <div class="grid gap-6">
             <div class="grid gap-2">
                 <Label for="email">Email address</Label>
@@ -64,8 +62,7 @@ defineProps<{
                         v-if="canResetPassword"
                         :href="request()"
                         class="text-sm"
-                        :tabindex="5"
-                    >
+                        :tabindex="5">
                         Forgot your password?
                     </TextLink>
                 </div>
@@ -92,8 +89,7 @@ defineProps<{
                 class="mt-4 w-full"
                 :tabindex="4"
                 :disabled="processing"
-                data-test="login-button"
-            >
+                data-test="login-button">
                 <Spinner v-if="processing" />
                 Log in
             </Button>

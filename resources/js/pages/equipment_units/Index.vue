@@ -72,30 +72,34 @@ const hasActions = () => can(permissions.EquipmentUnitView) || can(permissions.E
                 variant="ghost"
                 size="icon"
                 aria-label="Reset filters"
-                @click="clearAllSearch"
-                ><RefreshCw
-            /></Button>
+                @click="clearAllSearch">
+                <RefreshCw/>
+            </Button>
+
             <StatusFilter
                 v-model:status-search="statusSearch"
                 :statuses="statuses"
             />
+
             <div class="relative w-full max-w-sm">
                 <InputNameFilter
                     v-model:name-search="nameSearch"
                     placeholder="Search by asset tag or serial number..."
                     aria-label="Search by asset tag or serial number"
                 />
+
                 <ClearNameSearch
                     :name-search="nameSearch"
                     @clear="clearNameSearch"
                 />
             </div>
-            <Button v-if="can(permissions.EquipmentUnitCreate)" as-child
-                ><Link :href="equipmentUnitRoutes.create()"
-                    >Create new Equipment Unit</Link
-                ></Button
-            >
+            <Button v-if="can(permissions.EquipmentUnitCreate)" as-child>
+                <Link :href="equipmentUnitRoutes.create()">
+                    Create new Equipment Unit
+                </Link>
+            </Button>
         </div>
+
         <Table class="rounded-lg border">
             <TableHeader>
                 <TableRow>
@@ -104,34 +108,32 @@ const hasActions = () => can(permissions.EquipmentUnitView) || can(permissions.E
                     <TableHead>Serial Number</TableHead>
                     <TableHead>Status</TableHead>
                     <TableHead>Attributes</TableHead>
-                    <TableHead>Condition Notes</TableHead
-                    ><TableHead v-if="hasActions()">Actions</TableHead>
+                    <TableHead>Condition Notes</TableHead>
+                    <TableHead v-if="hasActions()">Actions</TableHead>
                 </TableRow>
             </TableHeader>
             <TableBody>
                 <TableEmpty
                     v-if="!equipmentUnits.data.length"
-                    :colspan="hasActions() ? 7 : 6"
-                >
+                    :colspan="hasActions() ? 7 : 6">
                     No equipment units found.
                 </TableEmpty>
                 <TableRow v-for="unit in equipmentUnits.data" :key="unit.id">
-                    <TableCell class="font-medium">{{
-                        unit.asset_tag
-                    }}</TableCell>
+                    <TableCell class="font-medium">
+                        {{ unit.asset_tag }}
+                    </TableCell>
                     <TableCell>{{ unit.equipment_name }}</TableCell>
                     <TableCell>{{ unit.serial_number ?? '—' }}</TableCell>
                     <TableCell>
-                        <Badge variant="secondary" class="capitalize">{{
-                            unit.status
-                        }}</Badge>
+                        <Badge variant="secondary" class="capitalize">
+                            {{ unit.status }}
+                        </Badge>
                     </TableCell>
                     <TableCell class="max-w-md min-w-56 whitespace-normal">
                         <UnitAttributes :attributes="unit.attributes" />
                     </TableCell>
                     <TableCell
-                        class="max-w-[400px] break-words whitespace-normal"
-                    >
+                        class="max-w-[400px] break-words whitespace-normal">
                         {{ unit.condition_notes || '—' }}
                     </TableCell>
                     <TableCell v-if="hasActions()">
@@ -139,25 +141,26 @@ const hasActions = () => can(permissions.EquipmentUnitView) || can(permissions.E
                             <Link
                                 v-if="can(permissions.EquipmentUnitUpdate)"
                                 :href="equipmentUnitRoutes.edit(unit.id)"
-                                :aria-label="'Edit ' + unit.asset_tag"
-                                ><Pencil
+                                :aria-label="'Edit ' + unit.asset_tag">
+                                <Pencil
                                     class="text-blue-500 hover:text-blue-800"
                                     :size="20"
-                            /></Link>
+                                />
+                            </Link>
                             <Link
                                 v-if="can(permissions.EquipmentUnitView)"
                                 :href="equipmentUnitRoutes.show(unit.id)"
-                                :aria-label="'View ' + unit.asset_tag"
-                                ><Eye
+                                :aria-label="'View ' + unit.asset_tag">
+                                <Eye
                                     class="text-slate-600 hover:text-slate-800"
                                     :size="20"
-                            /></Link>
+                                />
+                            </Link>
                             <button
                                 v-if="can(permissions.EquipmentUnitDelete)"
                                 class="cursor-pointer text-red-500 hover:text-red-800"
                                 :aria-label="'Delete ' + unit.asset_tag"
-                                @click="confirmDelete(unit)"
-                            >
+                                @click="confirmDelete(unit)">
                                 <Trash2 :size="20" />
                             </button>
                         </div>
@@ -168,14 +171,15 @@ const hasActions = () => can(permissions.EquipmentUnitView) || can(permissions.E
 
         <div
             v-if="equipmentUnits.meta.total"
-            class="mt-10 flex flex-col items-center gap-3"
-        >
+            class="mt-10 flex flex-col items-center gap-3">
             <Pagination :meta="equipmentUnits.meta" @change-page="changePage" />
+
             <PerPageSelect
                 v-model:per-page-num="perPageNum"
                 @change-per-page="changePerPage"
             />
         </div>
+
         <DeleteAlert
             v-model:open="open"
             :table="'equipment unit ' + pendingDelete?.asset_tag"

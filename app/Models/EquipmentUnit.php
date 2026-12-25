@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use App\Concerns\SearchesByIdentifier;
-use App\Concerns\SearchesByUnitStatus;
+use App\Concerns\Search\SearchesByIdentifier;
+use App\Concerns\Search\SearchesByUnitStatus;
 use App\Enum\EquipmentUnitStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;

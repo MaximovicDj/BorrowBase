@@ -2,27 +2,18 @@
 
 namespace App\Http\Requests\EquipmentUnit;
 
+use App\Concerns\HandlesEquipmentUnitAttributes;
 use App\Enum\EquipmentUnitStatus;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 class UpdateEquipmentUnitRequest extends FormRequest
 {
+    use HandlesEquipmentUnitAttributes;
+
     public function authorize(): bool
     {
         return $this->user()->can('update', $this->route('equipment_unit'));
-    }
-
-    protected function prepareForValidation(): void
-    {
-        $attributes = $this->input('attributes');
-
-        if (is_string($attributes) && str_starts_with(trim($attributes), '{')) {
-            $decoded = json_decode($attributes, true);
-            if (is_array($decoded)) {
-                $this->merge(['attributes' => $decoded]);
-            }
-        }
     }
 
     public function rules(): array
@@ -37,10 +28,5 @@ class UpdateEquipmentUnitRequest extends FormRequest
             'attributes' => ['nullable', 'array'],
             'condition_notes' => ['nullable', 'string', 'max:10000'],
         ];
-    }
-
-    public function messages(): array
-    {
-        return ['attributes.array' => 'Enter a valid JSON object, for example {"color": "Black"}.'];
     }
 }

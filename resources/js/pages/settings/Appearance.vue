@@ -27,6 +27,6 @@ defineOptions({
             title="Appearance settings"
             description="Update the appearance settings for your account"
         />
-        <AppearanceTabs />
+        <AppearanceTabs/>
     </div>
 </template>

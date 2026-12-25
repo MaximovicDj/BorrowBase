@@ -29,8 +29,7 @@ defineOptions({
         v-bind="store.form()"
         :reset-on-success="['password', 'password_confirmation']"
         v-slot="{ errors, processing }"
-        class="flex flex-col gap-6"
-    >
+        class="flex flex-col gap-6">
         <div class="grid gap-6">
             <div class="grid gap-2">
                 <Label for="name">Name</Label>
@@ -94,8 +93,7 @@ defineOptions({
                 class="mt-2 w-full"
                 tabindex="5"
                 :disabled="processing"
-                data-test="register-user-button"
-            >
+                data-test="register-user-button">
                 <Spinner v-if="processing" />
                 Create account
             </Button>
@@ -106,9 +104,9 @@ defineOptions({
             <TextLink
                 :href="login()"
                 class="underline underline-offset-4"
-                :tabindex="6"
-                >Log in</TextLink
-            >
+                :tabindex="6">
+                Log in
+            </TextLink>
         </div>
     </Form>
 </template>

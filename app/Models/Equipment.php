@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
-use App\Concerns\SearchesByCategory;
-use App\Concerns\SearchesByName;
-use App\Concerns\SearchesByStatus;
+use App\Concerns\Search\SearchesByCategory;
+use App\Concerns\Search\SearchesByName;
+use App\Concerns\Search\SearchesByStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;

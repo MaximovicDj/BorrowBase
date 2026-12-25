@@ -8,10 +8,14 @@ const props = defineProps<{
 </script>
 
 <template>
-  <div
-    data-slot="alert-description"
-    :class="cn('text-muted-foreground col-start-2 text-sm [&_p]:leading-relaxed', props.class)"
-  >
-    <slot />
-  </div>
+    <div
+        data-slot="alert-description"
+        :class="
+            cn(
+                'text-muted-foreground col-start-2 text-sm [&_p]:leading-relaxed',
+                props.class,
+            )
+        ">
+        <slot/>
+    </div>
 </template>

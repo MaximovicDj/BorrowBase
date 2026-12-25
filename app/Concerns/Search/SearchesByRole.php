@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Concerns;
+namespace App\Concerns\Search;
 
 use App\Enum\RoleEnum;
 use Illuminate\Database\Eloquent\Attributes\Scope;

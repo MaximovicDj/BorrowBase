@@ -31,8 +31,7 @@ defineProps({
                 <AlertDialogCancel>Cancel</AlertDialogCancel>
                 <AlertDialogAction
                     @click="emit('delete')"
-                    class="cursor-pointer bg-red-500 text-white hover:bg-red-400"
-                >
+                    class="cursor-pointer bg-red-500 text-white hover:bg-red-400">
                     Continue
                 </AlertDialogAction>
             </AlertDialogFooter>
