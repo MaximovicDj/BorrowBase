@@ -21,7 +21,7 @@ class EquipmentResource extends JsonResource
             'name' => $this->name,
             'description' => $this->description,
             'image' => $this->image,
-            'status' => (bool) $this->status,
+            'status' => $this->status,
             'created' => $this->created_at?->diffForHumans(),
             'modelName' => 'Equipment',
         ];

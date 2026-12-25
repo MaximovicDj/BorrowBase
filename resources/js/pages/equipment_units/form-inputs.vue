@@ -15,6 +15,7 @@ import {
 import InputError from '@/components/InputError.vue';
 import DeleteAlert from '@/components/DeleteAlert.vue';
 import { useEquipmentUnitActions } from '@/composables/useEquipmentUnitActions';
+import { usePermissions } from '@/composables/usePermissions';
 import routes from '@/routes/equipment_units';
 import type {
     EquipmentUnit,
@@ -22,7 +23,8 @@ import type {
 } from '@/types/equipment-unit';
 
 const props = defineProps<EquipmentUnitOptions & { unit?: EquipmentUnit }>();
-const { can, open, confirmDelete, deleteUnit } = useEquipmentUnitActions();
+const { can, permissions } = usePermissions();
+const { open, confirmDelete, deleteUnit } = useEquipmentUnitActions();
 const form = useForm({
     equipment_id: props.unit?.equipment_id,
     asset_tag: props.unit?.asset_tag ?? '',
@@ -144,7 +146,7 @@ function submit(another = false) {
                 ><Link :href="routes.index()">Back to the List</Link></Button
             >
             <Button
-                v-if="unit && can('delete')"
+                v-if="unit && can(permissions.EquipmentUnitDelete)"
                 type="button"
                 variant="destructive"
                 :disabled="form.processing"

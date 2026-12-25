@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Enum\PermissionEnum;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -35,13 +36,17 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $user = $request->user();
+
         return [
             ...parent::share($request),
+            'perPageOptions' => config('pagination.options'),
             'appName' => config('app.name'),
             'auth' => [
-                'user' => $request->user(),
-                'roles' => $request->user()?->getRoleNames(),
-                'permissions' => $request->user()?->getAllPermissions(),
+                'user' => $user,
+                'roles' => $user?->getRoleNames() ?? [],
+                'permissions' => $user?->getAllPermissions()->values() ?? [],
+                'permissionNames' => array_column(PermissionEnum::cases(), 'value', 'name'),
             ],
             'flash' => [
                 'success' => $request->session()->get('success'),

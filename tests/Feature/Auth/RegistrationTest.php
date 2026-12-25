@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Auth;
 
+use App\Enum\RoleEnum;
+use App\Models\Role;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Fortify\Features;
 use Tests\TestCase;
@@ -26,6 +28,8 @@ class RegistrationTest extends TestCase
 
     public function test_new_users_can_register()
     {
+        Role::findOrCreate(RoleEnum::Staff->value);
+
         $response = $this->post(route('register.store'), [
             'name' => 'Test User',
             'email' => 'test@example.com',
@@ -34,6 +38,7 @@ class RegistrationTest extends TestCase
         ]);
 
         $this->assertAuthenticated();
+        $this->assertTrue(auth()->user()->hasRole(RoleEnum::Staff->value));
         $response->assertRedirect(route('dashboard', absolute: false));
     }
 }

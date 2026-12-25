@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Enum\PermissionEnum;
 use App\Models\Role;
 use App\Models\User;
 
@@ -12,7 +13,7 @@ class RolePolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->can('roles.viewAny');
+        return $user->can(PermissionEnum::RoleViewAny->value);
     }
 
     /**
@@ -20,7 +21,7 @@ class RolePolicy
      */
     public function view(User $user, Role $role): bool
     {
-        return $user->can('roles.view');
+        return $user->can(PermissionEnum::RoleView->value);
     }
 
     /**
@@ -28,7 +29,7 @@ class RolePolicy
      */
     public function create(User $user): bool
     {
-        return $user->can('roles.create');
+        return $user->can(PermissionEnum::RoleCreate->value);
     }
 
     /**
@@ -36,7 +37,7 @@ class RolePolicy
      */
     public function update(User $user, Role $role): bool
     {
-        return $user->can('roles.update');
+        return $user->can(PermissionEnum::RoleUpdate->value);
     }
 
     /**
@@ -44,6 +45,6 @@ class RolePolicy
      */
     public function delete(User $user, Role $role): bool
     {
-        return $user->can('roles.delete');
+        return $user->can(PermissionEnum::RoleDelete->value);
     }
 }

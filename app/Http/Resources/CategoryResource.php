@@ -19,7 +19,7 @@ class CategoryResource extends JsonResource
             'name' => $this->name,
             'slug' => $this->slug,
             'description' => $this->description,
-            'status' => (bool) $this->status,
+            'status' => $this->status,
             'created' => $this->created_at?->diffForHumans(),
             'modelName' => 'Category',
         ];

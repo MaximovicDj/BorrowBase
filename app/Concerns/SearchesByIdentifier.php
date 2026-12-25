@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Concerns;
+
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
+
+trait SearchesByIdentifier
+{
+    #[Scope]
+    protected function searchByIdentifier(Builder $query, string $search): void
+    {
+        if ($search !== '') {
+            $query->where(function (Builder $query) use ($search): void {
+                $query->whereLike('asset_tag', "%{$search}%")
+                    ->orWhereLike('serial_number', "%{$search}%");
+            });
+        }
+    }
+}

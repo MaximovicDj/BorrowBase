@@ -37,6 +37,9 @@ class DatabaseSeederTest extends TestCase
         $staff = User::where('email', 'staff@example.com')->firstOrFail();
         $member = User::where('email', 'member@example.com')->firstOrFail();
 
+        $this->assertTrue($admin->can('toggleStatus', $unit->equipment));
+        $this->assertFalse($staff->can('toggleStatus', $unit->equipment));
+
         foreach (['viewAny', 'view', 'create', 'update', 'delete'] as $ability) {
             $subject = in_array($ability, ['viewAny', 'create'], true) ? EquipmentUnit::class : $unit;
 

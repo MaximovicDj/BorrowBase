@@ -1,18 +1,23 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Category;
 
+use App\Concerns\HasPaginationRules;
+use App\Models\Category;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
-class EquipmentRequest extends FormRequest
+class IndexCategoryRequest extends FormRequest
 {
+    use HasPaginationRules;
+
     /**
      * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
     {
-        return true;
+        return $this->user()->can('viewAny', Category::class);
     }
 
     /**
@@ -23,10 +28,9 @@ class EquipmentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'unique:equipment,name', 'max:255'],
-            'category_id' => ['required', 'exists:categories,id'],
-            'description' => ['nullable', 'string'],
-            'status' => ['nullable', 'boolean'],
+            'name' => ['nullable', 'string', 'max:255'],
+            'status' => ['nullable', 'string', Rule::in(['all', 'active', 'inactive'])],
+            ...$this->paginationRules(),
         ];
     }
 }

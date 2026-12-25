@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Enum\PermissionEnum;
 use App\Models\Category;
 use App\Models\User;
 
@@ -12,7 +13,7 @@ class CategoryPolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->can('categories.viewAny');
+        return $user->can(PermissionEnum::CategoryViewAny->value);
     }
 
     /**
@@ -20,7 +21,7 @@ class CategoryPolicy
      */
     public function view(User $user, Category $category): bool
     {
-        return $user->can('categories.view');
+        return $user->can(PermissionEnum::CategoryView->value);
     }
 
     /**
@@ -28,7 +29,7 @@ class CategoryPolicy
      */
     public function create(User $user): bool
     {
-        return $user->can('categories.create');
+        return $user->can(PermissionEnum::CategoryCreate->value);
     }
 
     /**
@@ -36,7 +37,7 @@ class CategoryPolicy
      */
     public function update(User $user, Category $category): bool
     {
-        return $user->can('categories.update');
+        return $user->can(PermissionEnum::CategoryUpdate->value);
     }
 
     /**
@@ -44,7 +45,7 @@ class CategoryPolicy
      */
     public function delete(User $user, Category $category): bool
     {
-        return $user->can('categories.delete');
+        return $user->can(PermissionEnum::CategoryDelete->value);
     }
 
     /**
@@ -52,6 +53,6 @@ class CategoryPolicy
      */
     public function toggleStatus(User $user, Category $category): bool
     {
-        return $user->can('categories.toggle-status');
+        return $user->can(PermissionEnum::CategoryToggleStatus->value);
     }
 }

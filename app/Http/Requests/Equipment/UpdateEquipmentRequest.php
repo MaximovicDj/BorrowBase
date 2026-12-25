@@ -1,19 +1,19 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Equipment;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class UpdateCategoryReqeust extends FormRequest
+class UpdateEquipmentRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
     {
-        return true;
+        return $this->user()->can('update', $this->route('equipment'));
     }
 
     /**
@@ -24,11 +24,10 @@ class UpdateCategoryReqeust extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'max:255',
-                Rule::unique('categories', 'name')->ignore($this->route('category')),
-            ],
-            'description' => ['nullable', 'string'],
-            'status' => ['nullable', 'boolean'],
+            'name' => ['required', 'string', 'max:255', Rule::unique('equipment', 'name')->ignore($this->route('equipment'))],
+            'description' => ['nullable', 'string', 'max:255'],
+            'category_id' => ['required', 'integer', 'exists:categories,id'],
+            'status' => ['boolean', 'nullable'],
         ];
     }
 }
